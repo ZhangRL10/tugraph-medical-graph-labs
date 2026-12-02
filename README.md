@@ -1,0 +1,48 @@
+# TuGraph 医疗图实验
+
+[四次实验工作清单与数据集选题](PROJECT_CHECKLIST.md)列出了每次实验的要求、实现任务、报告证据和 GitHub 提交方式。
+
+## 实验一 · 部署、建模与查询
+
+[阅读实验一报告](reports/experiment-01.md) · [复现代码](experiments/01-tugraph/run.py) · [查询与实测结果](experiments/01-tugraph/results.json)
+
+启动下方数据库后，在仓库根目录运行以下两条命令，按提示输入本机 TuGraph 密码。程序在 `sider_lab01` 子图中导入 SIDER 教学样本，核对 6 个药品、571 个反应和 1,216 条边，演示增删改查并复算聚合排名。
+
+```powershell
+python experiments/02-graph-analysis/prepare_sider.py
+python experiments/01-tugraph/run.py
+```
+
+## 在本机启动数据库
+
+启动 Docker Desktop，等待 Linux 容器引擎就绪。在本仓库根目录运行以下命令：
+
+```powershell
+docker compose up -d --wait tugraph
+docker compose ps
+```
+
+首次启动会拉取固定摘要的 TuGraph 4.5.2 官方镜像。服务状态显示 `healthy` 后，打开 [TuGraph 管理页面](http://127.0.0.1:7070/)。
+
+## 登录与验证
+
+1. 在登录页选择 `bolt://`，数据库地址填写 `127.0.0.1:7687`。
+2. 全新数据卷的初始账号为 `admin`，初始密码见 [TuGraph 官方快速入门](https://tugraph-db.readthedocs.io/en/latest/3.quick-start/1.preparation.html)。修改过密码的数据卷请使用修改后的密码。
+3. 登录后打开 `default` 图的「图查询」，执行以下语句，应得到一行结果，列名为 `ok`，值为 `1`。
+
+```cypher
+RETURN 1 AS ok
+```
+
+[查看本次部署的登录成功截图](reports/images/experiment-01-tugraph-login.png)
+
+## 停止与恢复
+
+```powershell
+docker compose stop tugraph
+docker compose up -d --wait tugraph
+```
+
+数据和日志分别保存在 Docker 命名卷 `medical-graph-practice_tugraph-data` 和 `medical-graph-practice_tugraph-logs` 中。普通停止、启动或重建容器会复用这些卷。`docker compose down -v` 会删除卷及其中的实验数据。
+
+本机开放三个回环端口：`7070` 用于网页和 HTTP API，`7687` 用于 Bolt，`9090` 用于 RPC。查看服务日志可运行 `docker compose logs --tail 100 tugraph`。

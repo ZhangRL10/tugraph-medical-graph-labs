@@ -1,0 +1,16 @@
+{
+  "schema": [
+    {"label": "Drug", "type": "VERTEX", "primary": "id", "properties": [
+      {"name": "id", "type": "STRING"}, {"name": "name", "type": "STRING"}
+    ]},
+    {"label": "Reaction", "type": "VERTEX", "primary": "id", "properties": [
+      {"name": "id", "type": "STRING"}, {"name": "name", "type": "STRING"}
+    ]},
+    {"label": "LISTS", "type": "EDGE", "constraints": [["Drug", "Reaction"]], "properties": []}
+  ],
+  "files": [
+    {"path": "sample/drugs.csv", "format": "CSV", "header": 0, "label": "Drug", "columns": ["id", "name"]},
+    {"path": "sample/reactions.csv", "format": "CSV", "header": 0, "label": "Reaction", "columns": ["id", "name"]},
+    {"path": "sample/links.csv", "format": "CSV", "header": 0, "label": "LISTS", "SRC_ID": "Drug", "DST_ID": "Reaction", "columns": ["SRC_ID", "DST_ID"]}
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "graph": "sider_lab01",
+  "steps": [
+    {
+      "step": "Vertex labels",
+      "query": "CALL db.vertexLabels()",
+      "columns": [
+        "label"
+      ],
+      "rows": [
+        [
+          "Drug"
+        ],
+        [
+          "Reaction"
+        ]
+      ]
+    },
+    {
+      "step": "Edge labels",
+      "query": "CALL db.edgeLabels()",
+      "columns": [
+        "label"
+      ],
+      "rows": [
+        [
+          "LISTS"
+        ]
+      ]
+    },
+    {
+      "step": "Imported drugs",
+      "query": "MATCH (d:Drug) RETURN count(d) AS drugs",
+      "columns": [
+        "drugs"
+      ],
+      "rows": [
+        [
+          6
+        ]
+      ]
+    },
+    {
+      "step": "Imported reactions",
+      "query": "MATCH (r:Reaction) RETURN count(r) AS reactions",
+      "columns": [
+        "reactions"
+      ],
+      "rows": [
+        [
+          571
+        ]
+      ]
+    },
+    {
+      "step": "Imported links",
+      "query": "MATCH ()-[e:LISTS]->() RETURN count(e) AS links",
+      "columns": [
+        "links"
+      ],
+      "rows": [
+        [
+          1216
+        ]
+      ]
+    },
+    {
+      "step": "Create",
+      "query": "MATCH (r:Reaction {id:'C0027497'}) CREATE (d:Drug {id:'DEMO_d2313f239439',name:'demo_v1'})-[:LISTS]->(r) RETURN d.name AS drug, r.name AS reaction",
+      "columns": [
+        "drug",
+        "reaction"
+      ],
+      "rows": [
+        [
+          "demo_v1",
+          "Nausea"
+        ]
+      ]
+    },
+    {
+      "step": "Read",
+      "query": "MATCH (d:Drug {id:'DEMO_d2313f239439'})-[:LISTS]->(r:Reaction) RETURN d.name AS drug, r.name AS reaction",
+      "columns": [
+        "drug",
+        "reaction"
+      ],
+      "rows": [
+        [
+          "demo_v1",
+          "Nausea"
+        ]
+      ]
+    },
+    {
+      "step": "Update",
+      "query": "MATCH (d:Drug {id:'DEMO_d2313f239439'}) SET d.name='demo_v2' RETURN d.name AS updated",
+      "columns": [
+        "updated"
+      ],
+      "rows": [
+        [
+          "demo_v2"
+        ]
+      ]
+    },
+    {
+      "step": "Read after update",
+      "query": "MATCH (d:Drug {id:'DEMO_d2313f239439'})-[:LISTS]->(r:Reaction) RETURN d.name AS drug, r.name AS reaction",
+      "columns": [
+        "drug",
+        "reaction"
+      ],
+      "rows": [
+        [
+          "demo_v2",
+          "Nausea"
+        ]
+      ]
+    },
+    {
+      "step": "Delete edge",
+      "query": "MATCH (d:Drug {id:'DEMO_d2313f239439'})-[e:LISTS]->() DELETE e",
+      "columns": [
+        "<SUMMARY>"
+      ],
+      "rows": [
+        [
+          "deleted 0 vertices, deleted 1 edges."
+        ]
+      ]
+    },
+    {
+      "step": "Delete vertex",
+      "query": "MATCH (d:Drug {id:'DEMO_d2313f239439'}) DELETE d",
+      "columns": [
+        "<SUMMARY>"
+      ],
+      "rows": [
+        [
+          "deleted 1 vertices, deleted 0 edges."
+        ]
+      ]
+    },
+    {
+      "step": "Check deletion",
+      "query": "MATCH (d:Drug {id:'DEMO_d2313f239439'}) RETURN count(d) AS remaining",
+      "columns": [
+        "remaining"
+      ],
+      "rows": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "step": "Top five",
+      "query": "MATCH (d:Drug)-[:LISTS]->(r:Reaction)\nRETURN d.name AS drug, count(DISTINCT r.id) AS reactions\nORDER BY reactions DESC, drug ASC LIMIT 5",
+      "columns": [
+        "drug",
+        "reactions"
+      ],
+      "rows": [
+        [
+          "naproxen",
+          317
+        ],
+        [
+          "ibuprofen",
+          287
+        ],
+        [
+          "omeprazole",
+          264
+        ],
+        [
+          "acetaminophen",
+          164
+        ],
+        [
+          "metformin",
+          114
+        ]
+      ]
+    }
+  ]
+}

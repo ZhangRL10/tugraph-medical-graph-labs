@@ -1,0 +1,8 @@
+/data/raw/
+/experiments/01-tugraph/sample/
+.env
+.venv/
+__pycache__/
+/其他信息.docx
+/专业综合实践-实验2-图查询与图算法.pptx
+/专业综合实践-实验3-医疗知识图谱对话系统.pptx

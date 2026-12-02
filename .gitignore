@@ -1,4 +1,5 @@
 /data/raw/
+/data/processed/
 /experiments/01-tugraph/sample/
 .env
 .venv/

@@ -1,0 +1,238 @@
+{
+  "graph": "sider_lab02_pilot",
+  "counts": {
+    "Drug": 1430,
+    "Reaction": 4251,
+    "LISTS": 145321
+  },
+  "isolated_nodes": 0,
+  "native_pagerank": {
+    "query": "CALL algo.pagerank(30) YIELD node, pr RETURN node.id AS id, node.name AS name, pr ORDER BY pr DESC LIMIT 5",
+    "rows": [
+      [
+        "C0027497",
+        "Nausea",
+        0.0005510834924376132
+      ],
+      [
+        "C0011603",
+        "Dermatitis",
+        0.0004661681989813356
+      ],
+      [
+        "C0018681",
+        "Headache",
+        0.0004528407802209572
+      ],
+      [
+        "C0042963",
+        "Vomiting",
+        0.0004465822489721736
+      ],
+      [
+        "C0015230",
+        "Rash",
+        0.00044652846693376153
+      ]
+    ]
+  },
+  "symmetric_pagerank": {
+    "damping": 0.85,
+    "tolerance": 1e-10,
+    "iterations": 142,
+    "l1_delta": 9.42965006717146e-11,
+    "rankings": {
+      "Drug": [
+        {
+          "id": "CID100060795",
+          "name": "aripiprazole",
+          "score": 0.003302612984508021,
+          "degree": 741,
+          "degree_rank": 2
+        },
+        {
+          "id": "CID100002771",
+          "name": "citalopram",
+          "score": 0.0031755722385733705,
+          "degree": 722,
+          "degree_rank": 3
+        },
+        {
+          "id": "CID100093860",
+          "name": "bortezomib",
+          "score": 0.002732546982371662,
+          "degree": 588,
+          "degree_rank": 7
+        },
+        {
+          "id": "CID100125889",
+          "name": "pregabalin",
+          "score": 0.0026020307162067705,
+          "degree": 742,
+          "degree_rank": 1
+        },
+        {
+          "id": "CID100216416",
+          "name": "lasofoxifene",
+          "score": 0.0024387446652257942,
+          "degree": 328,
+          "degree_rank": 58
+        }
+      ],
+      "Reaction": [
+        {
+          "id": "C0027497",
+          "name": "Nausea",
+          "score": 0.0035279230913591547,
+          "degree": 1207,
+          "degree_rank": 1
+        },
+        {
+          "id": "C0018681",
+          "name": "Headache",
+          "score": 0.0032036767452523983,
+          "degree": 1115,
+          "degree_rank": 2
+        },
+        {
+          "id": "C0011603",
+          "name": "Dermatitis",
+          "score": 0.0031732556621414934,
+          "degree": 1096,
+          "degree_rank": 3
+        },
+        {
+          "id": "C0015230",
+          "name": "Rash",
+          "score": 0.003130990166718242,
+          "degree": 1088,
+          "degree_rank": 4
+        },
+        {
+          "id": "C0042963",
+          "name": "Vomiting",
+          "score": 0.0031292246106295694,
+          "degree": 1087,
+          "degree_rank": 5
+        }
+      ]
+    }
+  },
+  "node2vec": {
+    "seed": 42,
+    "p": 1.0,
+    "q": 2.0,
+    "walks": 6,
+    "length": 32,
+    "dimensions": 64,
+    "window": 5,
+    "epochs": 6,
+    "negative": 5,
+    "workers": 1,
+    "vectors": [
+      5681,
+      64
+    ],
+    "anchor": "CID100003672",
+    "nearest": [
+      {
+        "id": "CID100004044",
+        "name": "mefenamic",
+        "cosine": 0.6792536377906799,
+        "degree": 140,
+        "shared": 128,
+        "jaccard": 0.4280936454849498
+      },
+      {
+        "id": "CID100001301",
+        "name": "naproxen",
+        "cosine": 0.676650881767273,
+        "degree": 317,
+        "shared": 195,
+        "jaccard": 0.4767726161369193
+      },
+      {
+        "id": "CID100003826",
+        "name": "ketorolac",
+        "cosine": 0.6600473523139954,
+        "degree": 190,
+        "shared": 143,
+        "jaccard": 0.4281437125748503
+      },
+      {
+        "id": "CID100003308",
+        "name": "etodolac",
+        "cosine": 0.6287897229194641,
+        "degree": 166,
+        "shared": 143,
+        "jaccard": 0.4612903225806452
+      },
+      {
+        "id": "CID100004614",
+        "name": "oxaprozin",
+        "cosine": 0.626376211643219,
+        "degree": 127,
+        "shared": 119,
+        "jaccard": 0.4033898305084746
+      }
+    ]
+  },
+  "cypher": {
+    "anchor_reactions": {
+      "query": "MATCH (a:Drug {id:'CID100003672'})-[:LISTS]->(r:Reaction) RETURN r.id, r.name ORDER BY r.id",
+      "count": 287,
+      "first_five": [
+        [
+          "C0000731",
+          "Abdominal distension"
+        ],
+        [
+          "C0000737",
+          "Abdominal pain"
+        ],
+        [
+          "C0001122",
+          "Acidosis"
+        ],
+        [
+          "C0001339",
+          "Pancreatitis acute"
+        ],
+        [
+          "C0001623",
+          "Adrenal insufficiency"
+        ]
+      ]
+    },
+    "shared_reactions": {
+      "query": "MATCH (a:Drug {id:'CID100003672'})-[:LISTS]->(r:Reaction)<-[:LISTS]-(b:Drug {id:'CID100004044'}) RETURN r.id, r.name ORDER BY r.id",
+      "count": 128,
+      "first_five": [
+        [
+          "C0000737",
+          "Abdominal pain"
+        ],
+        [
+          "C0001824",
+          "Agranulocytosis"
+        ],
+        [
+          "C0002170",
+          "Alopecia"
+        ],
+        [
+          "C0002792",
+          "Anaphylactic shock"
+        ],
+        [
+          "C0002871",
+          "Anaemia"
+        ]
+      ]
+    },
+    "leading_reaction": {
+      "query": "MATCH (d:Drug)-[:LISTS]->(r:Reaction {id:'C0027497'}) RETURN count(DISTINCT d.id) AS drugs",
+      "count": 1207
+    }
+  }
+}

@@ -1,0 +1,5 @@
+numpy==2.2.6
+scipy==1.15.3
+gensim==4.4.0
+smart-open==7.3.0.post1
+wrapt==1.17.2

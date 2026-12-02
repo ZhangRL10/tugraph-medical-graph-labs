@@ -13,6 +13,10 @@ python experiments/02-graph-analysis/prepare_sider.py
 python experiments/01-tugraph/run.py
 ```
 
+## 实验二 · 图查询与图算法（SIDER 试做）
+
+在独立子图上分析 145,321 条药品说明书关联，使用 PageRank 比较网络中心性，使用 Node2Vec 检索布洛芬的近邻。选题已留言，等待老师反馈。[实验二报告与复现命令](reports/experiment-02.md) · [算法代码](experiments/02-graph-analysis/algorithms.py) · [查询与排名](experiments/02-graph-analysis/results.json)
+
 ## 在本机启动数据库
 
 启动 Docker Desktop，等待 Linux 容器引擎就绪。在本仓库根目录运行以下命令：

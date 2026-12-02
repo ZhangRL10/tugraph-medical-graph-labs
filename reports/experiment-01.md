@@ -10,7 +10,7 @@
 
 1. 在 Windows 安装并启用 WSL 2，启动 Docker Desktop，等待 Linux 容器引擎就绪。
 2. 执行 `docker compose up -d --wait tugraph` 启动服务。执行 `docker compose ps` 检查，本次服务状态为 `healthy`。
-3. 浏览器打开 `http://127.0.0.1:7070/`，选择 Bolt，填写 `127.0.0.1:7687` 并登录。下图右上角显示已登录的账号，页面中出现初始的 `default` 图项目。账号与首次登录说明见[项目首页](../README.md)。
+3. 浏览器打开 `http://127.0.0.1:7070/`，选择 Bolt，填写 `127.0.0.1:7687` 并登录。下图是在实验数据导入后重新登录时截取的。右上角的 `admin` 菜单显示“退出登录”，项目列表中可见 `default` 和本次实验的 `sider_lab01`。账号与首次登录说明见[项目首页](../README.md)。
 
 ![登录后的 TuGraph 图项目首页](images/experiment-01-tugraph-login.png)
 

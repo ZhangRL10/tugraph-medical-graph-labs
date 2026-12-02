@@ -1,0 +1,492 @@
+{
+  "fetched": "2026-12-02",
+  "catalog_size": 12127,
+  "catalog_sha256": "ea21cc2ceb72e8c974b2a5669290261803dca3671c4566ca2d53b4793ecff9ae",
+  "studies": [
+    {
+      "id": "NCT03684642",
+      "title": "Efficacy and Safety of Efpeglenatide Versus Dulaglutide in Patients With Type 2 Diabetes Mellitus Inadequately Controlled With Metformin",
+      "summary": "Primary Objective:\n\nTo demonstrate the non-inferiority of once weekly injection of efpeglenatide in comparison to once weekly injection of dulaglutide on glycated hemoglobin (HbA1c) change in participants with Type 2 diabetes mellitus (T2DM) inadequately controlled with metformin.\n\nSecondary Objectives:\n\n* To demonstrate the superiority of once weekly injection of efpeglenatide with once weekly injection of dulaglutide on glycemic control.\n* To demonstrate the superiority of once weekly injectio",
+      "conditions": [
+        "Type 2 Diabetes Mellitus"
+      ],
+      "interventions": [
+        "Background therapy Metformin",
+        "Dulaglutide",
+        "Efpeglenatide"
+      ],
+      "primary": {
+        "date": "2020-10-13",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2018-09-26",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT04219124",
+      "title": "The Effect of a SGLT2 Inhibitor on Glucose Flux, Lipolysis and Exercise in Type 2 Diabetes",
+      "summary": "The study is a randomised double blind placebo control cross over trial with 4 weeks washout period. The expected duration of participant participation is 103 days. the study aims to investigate the effect of dapagliflozin, a SGLT2 inhibitor, on glucose flux, lipolysis and exercise in patients with type 2 diabetes.",
+      "conditions": [
+        "Type 2 Diabetes"
+      ],
+      "interventions": [
+        "IMP oral tablet",
+        "Placebo oral tablet"
+      ],
+      "primary": {
+        "date": "2020-01-08",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2018-09-20",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT03102424",
+      "title": "Transcutaneous Electrical Nerve Stimulator to Improve Blood Glucose Control in Patients With Type 2 Diabetes Mellitus",
+      "summary": "The primary study objective is to demonstrate the use of \"Dragon Waves Resonant Home Care\" Electronic Nerve Stimulator (DW1330) is associated with improvement of blood glucose control, as measured by change of glycated hemoglobin (HbA1c). The second study objectives are to demonstrate that DW1330 is associated with the mechanism of glycemic control and inflammation pathways. The study is also aimed to investigate the safety of DW1330.",
+      "conditions": [
+        "Type 2 Diabetes Mellitus"
+      ],
+      "interventions": [
+        "Sham DW1330 device",
+        "Transcutaneous Electrical Nerve Stimulator (DW1330)"
+      ],
+      "primary": {
+        "date": "2020-07-15",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2017-04-10",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT04150107",
+      "title": "A Study to Compare ORMD-0801 Once Daily to ORMD-0801 Three Times Daily in Subjects With Type 1 Diabetes",
+      "summary": "This study is a Phase 2 randomized, crossover study comparing ORMD-0801 given QD versus TID in subjects with T1D. Subjects with T1D will have a screening visit (Visit 1) during which they will be required to review and sign the informed consent form. Medical history and demographics will be collected. Vital signs will be measured, physical exam will be performed, and blood and urine samples will be collected for hematology/chemistry/urinalysis\n\nPlacebo capsules will be given QD at bedtime during",
+      "conditions": [
+        "Type 1 Diabetes"
+      ],
+      "interventions": [
+        "ORMD-0801 Treatment A",
+        "ORMD-0801 Treatment B",
+        "Placebo"
+      ],
+      "primary": {
+        "date": "2020-02-06",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2019-10-17",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT04232995",
+      "title": "Balance Training in Diabetic Neuropathy",
+      "summary": "This study evaluates the efficacy of balance training in Diabetic Neuropathy. Control group will receive general exercises while Eperimental/ Interventional group will receive Balance exercises along with general exercises.",
+      "conditions": [
+        "Diabetic Neuropathy With Neurologic Complication"
+      ],
+      "interventions": [
+        "Balance Training",
+        "General Exercises"
+      ],
+      "primary": {
+        "date": "2020-09-01",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2019-03-12",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT04243174",
+      "title": "The Use of Short SMS Messaging With Type 2 Diabetes (T2DM)",
+      "summary": "Physical activity (PA) can play a vital and an independent role in type 2 diabetes (T2DM) management care. Health research studies have shown evidence that PA can improve glycaemic control and glucose levels. PA is first line of self-care management recommended to patients with T2DM and most patients fail to perform the regular PA. It is always important for health providers to find better methods in encouraging and incentivizing PA in T2DM patients. Mobile phone messaging-based interventions ha",
+      "conditions": [
+        "Type 2 Diabetes",
+        "Physical Exercise"
+      ],
+      "interventions": [
+        "SMS Messaging"
+      ],
+      "primary": {
+        "date": "2020-03-01",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2020-01-23",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT03353350",
+      "title": "Efficacy and Safety of Efpeglenatide Versus Placebo in Patients With Type 2 Diabetes Mellitus Inadequately Controlled With Diet and Exercise",
+      "summary": "Primary Objective:\n\nTo demonstrate the superiority of once weekly injection of efpeglenatide in comparison to placebo in glycated hemoglobin (HbA1c) change in participants with T2DM (Type 2 Diabetes Mellitus) inadequately controlled with diet and exercise.\n\nSecondary Objectives:\n\n* To demonstrate the superiority of once-weekly injection of efpeglenatide in comparison to placebo on glycemic control\n* To demonstrate the superiority of once-weekly injection of efpeglenatide in comparison to placebo",
+      "conditions": [
+        "Type 2 Diabetes Mellitus"
+      ],
+      "interventions": [
+        "efpeglenatide (SAR439977)",
+        "placebo"
+      ],
+      "primary": {
+        "date": "2020-01-29",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2017-12-05",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT03620357",
+      "title": "Continuous Glucose Monitoring & Management In Type 2 Diabetes (T2D)",
+      "summary": "A Study to assess if patients with Type 2 diabetes (T2D) who have suboptimal glycemic control using multiple oral agents are able to make lifestyle changes resulting in improved glycemic control by use of real-time continuous glucose monitoring (RT-CGM) and targeted learning modules versus self monitored blood glucose (SMBG) testing.",
+      "conditions": [
+        "Diabetes Mellitus, Type 2"
+      ],
+      "interventions": [
+        "CGM",
+        "SMBG"
+      ],
+      "primary": {
+        "date": "2020-05-27",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2018-09-05",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT05026424",
+      "title": "Glycemic Response in Adults with Diabetes",
+      "summary": "This will be a randomized crossover design with oral nutrition supplement interventions.",
+      "conditions": [
+        "Diabetes Mellitus, Type 2"
+      ],
+      "interventions": [
+        "Balance oral nutritional drink - control",
+        "Balance oral nutritional drink - test"
+      ],
+      "primary": {
+        "date": "2021-09-30",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2021-08-02",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT04869800",
+      "title": "Evaluate the Drug-drugs Interaction Between Lobeglitazone 0.5mg and Empagliflozin 25mg",
+      "summary": "A Clinical Trial to evaluate the Pharmacokinetics and Tolerability of CKD-398",
+      "conditions": [
+        "Type 2 Diabetes Mellitus"
+      ],
+      "interventions": [
+        "CKD-398",
+        "CKD-501, D745"
+      ],
+      "primary": {
+        "date": "2021-06-07",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2021-05-27",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT03596983",
+      "title": "P20 Extending Sleep to Reverse Metabolic Syndrome",
+      "summary": "This pilot study will test the acceptability and feasibility of a sleep extension intervention in community-dwelling, short-sleeping, racially/ethnically diverse middle-aged adults with MetS. Baseline sleep habits will be assessed and used to guide individualized strategies to extend sleep. A 1-group pretest-posttest study design will test the efficacy of this 18-week study (2 weeks of baseline data collection, 1 week of study intervention planning, 12 weeks of sleep intervention delivery, final",
+      "conditions": [
+        "Metabolic Syndrome"
+      ],
+      "interventions": [
+        "Sleep Intervention",
+        "Week 2 Intervention"
+      ],
+      "primary": {
+        "date": "2021-06-04",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2019-04-10",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT03798054",
+      "title": "Evaluation of Insulin Glargine/Lixisenatide Fixed Ratio Combination in Patients With Type 2 Diabetes Insufficiently Controlled With Oral Antidiabetic Drug(s)",
+      "summary": "Primary Objectives:\n\nThe co-primary objective of this study is:\n\n* To demonstrate the superiority of iGlarLixi (fixed ratio combination of insulin glargine and lixisenatide) versus lixisenatide on glycemic control as assessed by glycated hemoglobin A1c (HbA1c) change.\n* To demonstrate the non-inferiority of iGlarLixi versus insulin glargine on glycemic control as assessed by HbA1c change.\n\nSecondary Objectives:\n\n* To assess the effects of iGlarLixi in comparison with insulin glargine alone and l",
+      "conditions": [
+        "Type 2 Diabetes Mellitus"
+      ],
+      "interventions": [
+        "Insulin glargine (HOE901)",
+        "Insulin glargine/Lixisenatide (HOE901/AVE0010)",
+        "Lixisenatide (AVE0010)",
+        "Metformin",
+        "SGLT2 inhibitor"
+      ],
+      "primary": {
+        "date": "2021-03-01",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2019-02-15",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT03969719",
+      "title": "A Double-blind Study to Assess 2 Doses of an Investigational Product for 16 Weeks in Participants With Non-alcoholic Fatty Liver Disease and Type 2 Diabetes Mellitus",
+      "summary": "This is a double-blind, placebo-controlled study in adults with non-alcoholic steatohepatitis and Type 2 Diabetes Mellitis on stable dose of metformin monotherapy. Participants will be treated for 16 weeks with placebo or 1 of 2 doses of investigational product to determine the effect on liver fat, HbA1c, safety, tolerability and pharmacodynamics.",
+      "conditions": [
+        "Non-alcoholic Steatohepatitis"
+      ],
+      "interventions": [
+        "PF-06835919",
+        "Placebo"
+      ],
+      "primary": {
+        "date": "2021-03-02",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2019-07-18",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT05015946",
+      "title": "Handball-based Exercise and Type 2 Diabetes",
+      "summary": "This single-arm pilot study aims to investigate the feasibility of a handball-based intervention to people diagnosed with type 2 diabetes, including monitoring aerobic intensities and movement strategies during the intervention, and monitoring recruitment, adherence, and adverse events.\n\nFurthermore, the study aims to investigate the feasibility of a test battery including both physiological and patient-reported outcomes, and to investigate preliminary exercise effects.",
+      "conditions": [
+        "Type 2 Diabetes"
+      ],
+      "interventions": [
+        "Small-sided team handball training"
+      ],
+      "primary": {
+        "date": "2021-12-15",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2021-09-01",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT04269668",
+      "title": "An Open-label, Two-center, Randomized, Cross-over Study to Evaluate the Safety and Efficacy of Glycemic Control Using Hybrid-closed Loop vs. Advanced Hybrid Closed-loop in Young Subjects With Type 1 Diabetes",
+      "summary": "Closed-loop systems are becoming an integral part of diabetes management. These systems were uniformly proven to improve glycemic control, reduce hyperglycemia and hypoglycemia while modestly reducing HbA1c levels and improving quality of life. While overnight control is close to optimal under closed loop control, postprandial hyperglycemia during daytime remains a challenge. The advanced hybrid closed loop system was designed with an improved auto-basal control and additional auto-bolus module ",
+      "conditions": [
+        "Diabetes Mellitus, Type 1"
+      ],
+      "interventions": [
+        "Medtronic Minimed 670G 3.0 HCL",
+        "Medtronic Minimed 670G 4.0 AHCL"
+      ],
+      "primary": {
+        "date": "2021-02-20",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2020-07-19",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT03732690",
+      "title": "The Interaction Between Protein Intake, Gut Microbiota and Type 2 Diabetes in Subjects With Different Ethnic Backgrounds",
+      "summary": "Context and justification:\n\nThere is growing evidence that the gut microbiota is a key element in the pathophysiology of cardio-metabolic diseases (CMD) such as Type 2 Diabetes (T2D). One hypothesis is that gut-derived metabolites (from diet) have an important role in the host metabolism. Preliminary results show that imidazole propionate (ImP), a degradation product of the essential amino acid histidine, is produced by the gut microbiota of T2D patients, but not healthy subjects. The gut microb",
+      "conditions": [
+        "Type 2 Diabetes"
+      ],
+      "interventions": [
+        "Diet HP",
+        "Diet LP"
+      ],
+      "primary": {
+        "date": "2021-04-14",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2018-12-05",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT04289753",
+      "title": "Behavioral Economics Applications to Geriatrics Leveraging EHRs R33 Trial",
+      "summary": "Investigators will evaluate clinical decision support nudges informed by behavioral science and directed at primary care clinicians. These will be used to reduce commonly misused, and potentially harmful, diagnostic and therapeutic actions that occur in the care of older adults (e.g. overtreatment of type 2 diabetes, misuse of PSA screening, misuse of urine testing in women with nonspecific symptoms or no symptoms.",
+      "conditions": [
+        "Prostate Specific Antigen Screening",
+        "Asymptomatic Bacteriuria",
+        "Type 2 Diabetes"
+      ],
+      "interventions": [
+        "Brief clinician education",
+        "EHR clinical decision support nudges"
+      ],
+      "primary": {
+        "date": "2022-03-01",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2020-09-01",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT02949739",
+      "title": "Prevention of Type 2 Diabetes Amongst South Asians With Central Obesity and Prediabetes",
+      "summary": "The investigators' general goal is to identify approaches to risk stratification and health promotion through lifestyle modification that are acceptable, effective and efficient for prevention of T2D in South Asian communities from diverse settings.",
+      "conditions": [
+        "Type 2 Diabetes"
+      ],
+      "interventions": [
+        "Intensive lifestyle modification"
+      ],
+      "primary": {
+        "date": "2022-12-31",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2015-01",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT04558827",
+      "title": "Low-Carb/Time-restricted Feeding Protocol in Insulin-Using Type 2 Diabetics",
+      "summary": "The current paradigm of Type 2 Diabetes treatment relies heavily on expensive pharmacotherapy even though lifestyle factors are at the root of the condition. This study is designed to assess the feasibility of a low carbohydrate diet coupled with a time restricted feeding intervention to improve participant sensitivity, reducing their need for insulin. 20 participants will be invited to enroll from the 20 S Park St Clinic in Madison, WI and remain on study for up to 6 months.",
+      "conditions": [
+        "Type2 Diabetes"
+      ],
+      "interventions": [
+        "Low Carbohydrate Diet",
+        "Time Restricted Feeding"
+      ],
+      "primary": {
+        "date": "2022-01-24",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2021-02-01",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT03991299",
+      "title": "Investigating Effects of BOTOX on Weight Loss and Glucose Tolerance in Obese, Type 2 Diabetic Subjects",
+      "summary": "The investigators will recruit obese subjects with pre-diabetes or type 2 diabetes for the proposed clinical study for 5 visits. After informed written consent is obtained, subjects will be admitted to the Clinical Research Center, and will undergo upper endoscopic injection of Botox into the duodenal wall. The investigators anticipate that injections of Botox into the duodenal wall will result in significant weight loss and improvements in glucose tolerance and duodenal nutrient sensitivity. Su",
+      "conditions": [
+        "Obese",
+        "Diabetes Mellitus, Type 2"
+      ],
+      "interventions": [
+        "Botox 200 UNT Injection"
+      ],
+      "primary": {
+        "date": "2022-02-11",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2021-04-29",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT04524832",
+      "title": "Research Study Comparing New Tablets of Semaglutide in New Doses, in Healthy People",
+      "summary": "In this study a known investigational medicinal product called semaglutide will be tested in four different tablet versions. In addition to semaglutide, the different tablet versions C, D, E and F contain different helping agents in different amounts. All tablet versions have a helping agent called SNAC. All tablet versions are tested for the treatment of type 2 diabetes. Recently the European Medicines Agency approved semaglutide in tablet form and currently, tablets in the doses 3 mg, 7 mg and",
+      "conditions": [
+        "Diabetes Mellitus, Type 2"
+      ],
+      "interventions": [
+        "Oral semaglutide"
+      ],
+      "primary": {
+        "date": "2022-02-25",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2020-09-29",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT05295160",
+      "title": "Fasting-Associated Immune-metabolic Remission of Diabetes",
+      "summary": "People with a body mass index above 28 kg/m² and an onset of type 2 diabetes within the last 4 years had a remission (HbA1c \\<6.5% without medication) of diabetes in over 80% upon weight loss of 15 kg. Longer duration of diabetes reduced the chance of remission. The investigators will test whether there is a difference in remission upon weight loss of 15 kg using formula low calorie diets between subjects with a diabetes duration of \\<4 years vs. \\>8 years and oral treatment as primary end point",
+      "conditions": [
+        "Type 2 Diabetes Mellitus",
+        "Obesity"
+      ],
+      "interventions": [
+        "weight loss by very low energy diet intake which may differ in protein or carbohydrate content"
+      ],
+      "primary": {
+        "date": "2022-12-31",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2020-09-25",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT04861324",
+      "title": "Effects of a Lifestyle Intervention on Gestational Diabetes Management",
+      "summary": "The purpose of this study is to investigate the effects of nutrition education focusing on colorful fruit and vegetable intake with after-meal physical activity guidance on glycemic control and complications in women with gestational diabetes and pre-gestational diabetes.",
+      "conditions": [
+        "Gestational Diabetes",
+        "Type 2 Diabetes",
+        "Nutritional and Metabolic Disease"
+      ],
+      "interventions": [
+        "Dietary Intervention"
+      ],
+      "primary": {
+        "date": "2022-12-31",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2021-04-28",
+        "type": "ACTUAL"
+      }
+    },
+    {
+      "id": "NCT04710940",
+      "title": "Development and Feasibility Testing of DM-BOOST Intervention.",
+      "summary": "DM-BOOST uses clinical informatics tools to identify types of patients with gaps in diabetes care and deploy tailored, proactive outreach methods rooted in behavioral economics to nudge them towards increased engagement with diabetes self-management training and leverage patient-facing technologies to enhance longitudinal patient self-management support.",
+      "conditions": [
+        "Diabetes Mellitus, Type 2"
+      ],
+      "interventions": [
+        "Diabetes BOOST",
+        "Usual Care"
+      ],
+      "primary": {
+        "date": "2022-11-01",
+        "type": "ACTUAL"
+      },
+      "start": {
+        "date": "2021-01-13",
+        "type": "ACTUAL"
+      }
+    }
+  ]
+}

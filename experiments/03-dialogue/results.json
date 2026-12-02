@@ -1,0 +1,853 @@
+{
+  "classroom": {
+    "nodes": 8,
+    "edges": 6,
+    "symptoms": [
+      [
+        "多尿"
+      ],
+      [
+        "多饮"
+      ]
+    ]
+  },
+  "graph": {
+    "nodes": 15,
+    "edges": 11,
+    "evidence_verified": 11
+  },
+  "connection": [
+    [
+      1
+    ]
+  ],
+  "neo4j_graph": {
+    "nodes": 15,
+    "edges": 11,
+    "evidence_verified": 11
+  },
+  "neo4j_crud": {
+    "created": [
+      [
+        "before"
+      ]
+    ],
+    "updated": [
+      [
+        "after"
+      ]
+    ],
+    "remaining": [
+      [
+        0
+      ]
+    ]
+  },
+  "runs": {
+    "keyword": [
+      {
+        "question": "高血压有哪些症状？",
+        "expected": [
+          [
+            "头晕",
+            "Q015"
+          ],
+          [
+            "脸红",
+            "Q015"
+          ]
+        ],
+        "query": "MATCH (d:Disease {name:'高血压'})-[r:HAS_SYMPTOM]->(n:Symptom) RETURN n.name,r.qa_id LIMIT 100",
+        "rows": [
+          [
+            "头晕",
+            "Q015"
+          ],
+          [
+            "脸红",
+            "Q015"
+          ]
+        ],
+        "status": "executed",
+        "usage": {},
+        "correct": true
+      },
+      {
+        "question": "记录中糖尿病出现过哪些表现？",
+        "expected": [
+          [
+            "多饮",
+            "Q007"
+          ],
+          [
+            "多尿",
+            "Q007"
+          ],
+          [
+            "多食",
+            "Q007"
+          ],
+          [
+            "体重减轻",
+            "Q007"
+          ]
+        ],
+        "query": "NO_EVIDENCE",
+        "rows": [],
+        "status": "abstain",
+        "usage": {},
+        "correct": false
+      },
+      {
+        "question": "高血压有什么检查？",
+        "expected": [
+          [
+            "血压测定",
+            "Q012"
+          ],
+          [
+            "血压测定",
+            "Q013"
+          ]
+        ],
+        "query": "MATCH (d:Disease {name:'高血压'})-[r:RECOMMENDS_EXAM]->(n:Examination) RETURN n.name,r.qa_id LIMIT 100",
+        "rows": [
+          [
+            "血压测定",
+            "Q012"
+          ],
+          [
+            "血压测定",
+            "Q013"
+          ]
+        ],
+        "status": "executed",
+        "usage": {},
+        "correct": true
+      },
+      {
+        "question": "关于高血压的问答提到过哪些药品？",
+        "expected": [
+          [
+            "党参",
+            "Q001"
+          ],
+          [
+            "丹参片",
+            "Q039"
+          ],
+          [
+            "乌鸡白凤丸",
+            "Q016"
+          ]
+        ],
+        "query": "MATCH (d:Disease {name:'高血压'})-[r:ASKS_ABOUT]->(n:Drug) RETURN n.name,r.qa_id LIMIT 100",
+        "rows": [
+          [
+            "丹参片",
+            "Q039"
+          ],
+          [
+            "乌鸡白凤丸",
+            "Q016"
+          ],
+          [
+            "党参",
+            "Q001"
+          ]
+        ],
+        "status": "executed",
+        "usage": {},
+        "correct": true
+      },
+      {
+        "question": "糖尿病涉及几种不同症状？",
+        "expected": [
+          [
+            4
+          ]
+        ],
+        "query": "MATCH (d:Disease {name:'糖尿病'})-[r:HAS_SYMPTOM]->(n:Symptom) RETURN n.name,r.qa_id LIMIT 100",
+        "rows": [
+          [
+            "体重减轻",
+            "Q007"
+          ],
+          [
+            "多尿",
+            "Q007"
+          ],
+          [
+            "多食",
+            "Q007"
+          ],
+          [
+            "多饮",
+            "Q007"
+          ]
+        ],
+        "status": "executed",
+        "usage": {},
+        "correct": false
+      },
+      {
+        "question": "提到头晕的疾病还提到了哪些检查？",
+        "expected": [
+          [
+            "血压测定",
+            "Q012"
+          ],
+          [
+            "血压测定",
+            "Q013"
+          ]
+        ],
+        "query": "NO_EVIDENCE",
+        "rows": [],
+        "status": "abstain",
+        "usage": {},
+        "correct": false
+      },
+      {
+        "question": "高血压属于哪个科室？",
+        "expected": [],
+        "query": "NO_EVIDENCE",
+        "rows": [],
+        "status": "abstain",
+        "usage": {},
+        "correct": true
+      }
+    ],
+    "plain": [
+      {
+        "question": "高血压有哪些症状？",
+        "expected": [
+          [
+            "头晕",
+            "Q015"
+          ],
+          [
+            "脸红",
+            "Q015"
+          ]
+        ],
+        "query": "MATCH (n:疾病)-[:HAS_SYMptom]->(s:症状)\nWHERE s.name = '高血压'\nRETURN n.name AS 目标名称, s.relation_id AS 来源编号",
+        "rows": [],
+        "status": "rejected",
+        "error": "Unsupported read query",
+        "usage": {
+          "completion_tokens": 48,
+          "prompt_tokens": 77,
+          "total_tokens": 125,
+          "prompt_tokens_details": {
+            "cached_tokens": 69
+          }
+        },
+        "correct": false
+      },
+      {
+        "question": "记录中糖尿病出现过哪些表现？",
+        "expected": [
+          [
+            "多饮",
+            "Q007"
+          ],
+          [
+            "多尿",
+            "Q007"
+          ],
+          [
+            "多食",
+            "Q007"
+          ],
+          [
+            "体重减轻",
+            "Q007"
+          ]
+        ],
+        "query": "MATCH (n:糖尿病)-[r:表现]->(m)\nRETURN n, r",
+        "rows": [],
+        "status": "rejected",
+        "error": "Unsupported read query",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 81,
+          "total_tokens": 104,
+          "prompt_tokens_details": {
+            "cached_tokens": 68
+          }
+        },
+        "correct": false
+      },
+      {
+        "question": "高血压有什么检查？",
+        "expected": [
+          [
+            "血压测定",
+            "Q012"
+          ],
+          [
+            "血压测定",
+            "Q013"
+          ]
+        ],
+        "query": "MATCH (n:疾病)-[:检查]->(c)\nWHERE c.name = '高血压'\nRETURN n.name AS 目标属性, n.evidence_id AS 来源编号",
+        "rows": [],
+        "status": "rejected",
+        "error": "Unsupported read query",
+        "usage": {
+          "completion_tokens": 44,
+          "prompt_tokens": 77,
+          "total_tokens": 121,
+          "prompt_tokens_details": {
+            "cached_tokens": 68
+          }
+        },
+        "correct": false
+      },
+      {
+        "question": "关于高血压的问答提到过哪些药品？",
+        "expected": [
+          [
+            "党参",
+            "Q001"
+          ],
+          [
+            "丹参片",
+            "Q039"
+          ],
+          [
+            "乌鸡白凤丸",
+            "Q016"
+          ]
+        ],
+        "query": "MATCH (n:药品)-[:提过于]->(m:问答)\nWHERE m.content CONTAINS '高血压'\nRETURN n, id(n)",
+        "rows": [],
+        "status": "rejected",
+        "error": "Unsupported read query",
+        "usage": {
+          "completion_tokens": 34,
+          "prompt_tokens": 82,
+          "total_tokens": 116,
+          "prompt_tokens_details": {
+            "cached_tokens": 68
+          }
+        },
+        "correct": false
+      },
+      {
+        "question": "糖尿病涉及几种不同症状？",
+        "expected": [
+          [
+            4
+          ]
+        ],
+        "query": "MATCH (n:疾病)-[:涉及]->(s:症状)\nRETURN n.name, count(DISTINCT s.name)",
+        "rows": [],
+        "status": "rejected",
+        "error": "Unsupported read query",
+        "usage": {
+          "completion_tokens": 29,
+          "prompt_tokens": 75,
+          "total_tokens": 104,
+          "prompt_tokens_details": {
+            "cached_tokens": 74
+          }
+        },
+        "correct": false
+      },
+      {
+        "question": "提到头晕的疾病还提到了哪些检查？",
+        "expected": [
+          [
+            "血压测定",
+            "Q012"
+          ],
+          [
+            "血压测定",
+            "Q013"
+          ]
+        ],
+        "query": "MATCH (disease:疾病)-[:提到]->(disease:疾病)-[:检查]->(check:检查)\nRETURN disease.name AS 目标名称, check.id AS 关系来源编号",
+        "rows": [],
+        "status": "rejected",
+        "error": "Unsupported read query",
+        "usage": {
+          "completion_tokens": 47,
+          "prompt_tokens": 83,
+          "total_tokens": 130,
+          "prompt_tokens_details": {
+            "cached_tokens": 68
+          }
+        },
+        "correct": false
+      },
+      {
+        "question": "高血压属于哪个科室？",
+        "expected": [],
+        "query": "NO_EVIDENCE",
+        "rows": [],
+        "status": "abstain",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 78,
+          "total_tokens": 83,
+          "prompt_tokens_details": {
+            "cached_tokens": 68
+          }
+        },
+        "correct": true
+      }
+    ],
+    "schema": [
+      {
+        "question": "高血压有哪些症状？",
+        "expected": [
+          [
+            "头晕",
+            "Q015"
+          ],
+          [
+            "脸红",
+            "Q015"
+          ]
+        ],
+        "query": "MATCH (d:Disease {name:'高血压'})-[r:HAS_SYMPTOM]->(n:Symptom)\nRETURN n.name, r.qa_id LIMIT 100",
+        "rows": [
+          [
+            "头晕",
+            "Q015"
+          ],
+          [
+            "脸红",
+            "Q015"
+          ]
+        ],
+        "status": "executed",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 208,
+          "total_tokens": 241,
+          "prompt_tokens_details": {
+            "cached_tokens": 200
+          }
+        },
+        "correct": true
+      },
+      {
+        "question": "记录中糖尿病出现过哪些表现？",
+        "expected": [
+          [
+            "多饮",
+            "Q007"
+          ],
+          [
+            "多尿",
+            "Q007"
+          ],
+          [
+            "多食",
+            "Q007"
+          ],
+          [
+            "体重减轻",
+            "Q007"
+          ]
+        ],
+        "query": "MATCH (d:Disease {name:'糖尿病'})-[r:HAS_SYMPTOM]->(n:Symptom)\nRETURN n.name, r.qa_id LIMIT 100",
+        "rows": [
+          [
+            "体重减轻",
+            "Q007"
+          ],
+          [
+            "多尿",
+            "Q007"
+          ],
+          [
+            "多食",
+            "Q007"
+          ],
+          [
+            "多饮",
+            "Q007"
+          ]
+        ],
+        "status": "executed",
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 212,
+          "total_tokens": 245,
+          "prompt_tokens_details": {
+            "cached_tokens": 199
+          }
+        },
+        "correct": true
+      },
+      {
+        "question": "高血压有什么检查？",
+        "expected": [
+          [
+            "血压测定",
+            "Q012"
+          ],
+          [
+            "血压测定",
+            "Q013"
+          ]
+        ],
+        "query": "MATCH (d:Disease {name:'高血压'})-[r:RECOMMENDS_EXAM]->(n:Examination)\nRETURN n.name, r.qa_id\nNO_EVIDENCE",
+        "rows": [],
+        "status": "rejected",
+        "error": "Unknown query token: NO_EVIDENCE",
+        "usage": {
+          "completion_tokens": 40,
+          "prompt_tokens": 208,
+          "total_tokens": 248,
+          "prompt_tokens_details": {
+            "cached_tokens": 199
+          }
+        },
+        "correct": false
+      },
+      {
+        "question": "关于高血压的问答提到过哪些药品？",
+        "expected": [
+          [
+            "党参",
+            "Q001"
+          ],
+          [
+            "丹参片",
+            "Q039"
+          ],
+          [
+            "乌鸡白凤丸",
+            "Q016"
+          ]
+        ],
+        "query": "MATCH (d:Disease {name:'高血压'})-[r:ASKS_ABOUT]->(n:Drug)\nRETURN n.name, r.qa_id\nNO_EVIDENCE",
+        "rows": [],
+        "status": "rejected",
+        "error": "Unknown query token: NO_EVIDENCE",
+        "usage": {
+          "completion_tokens": 37,
+          "prompt_tokens": 213,
+          "total_tokens": 250,
+          "prompt_tokens_details": {
+            "cached_tokens": 199
+          }
+        },
+        "correct": false
+      },
+      {
+        "question": "糖尿病涉及几种不同症状？",
+        "expected": [
+          [
+            4
+          ]
+        ],
+        "query": "MATCH (d:Disease {name:'糖尿病'})-[r:HAS_SYMPTOM]->(n:Symptom)\nRETURN count(DISTINCT n.name), r.qa_id LIMIT 100",
+        "rows": [
+          [
+            4,
+            "Q007"
+          ]
+        ],
+        "status": "executed",
+        "usage": {
+          "completion_tokens": 37,
+          "prompt_tokens": 206,
+          "total_tokens": 243,
+          "prompt_tokens_details": {
+            "cached_tokens": 174
+          }
+        },
+        "correct": false
+      },
+      {
+        "question": "提到头晕的疾病还提到了哪些检查？",
+        "expected": [
+          [
+            "血压测定",
+            "Q012"
+          ],
+          [
+            "血压测定",
+            "Q013"
+          ]
+        ],
+        "query": "MATCH (d:Disease {name:'头晕'})-[r:RECOMMENDS_EXAM]->(n:Examination)\nRETURN n.name, r.qa_id\nNO_EVIDENCE",
+        "rows": [],
+        "status": "rejected",
+        "error": "Unknown query token: NO_EVIDENCE",
+        "usage": {
+          "completion_tokens": 40,
+          "prompt_tokens": 214,
+          "total_tokens": 254,
+          "prompt_tokens_details": {
+            "cached_tokens": 174
+          }
+        },
+        "correct": false
+      },
+      {
+        "question": "高血压属于哪个科室？",
+        "expected": [],
+        "query": "NO_EVIDENCE",
+        "rows": [],
+        "status": "abstain",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 209,
+          "total_tokens": 214,
+          "prompt_tokens_details": {
+            "cached_tokens": 199
+          }
+        },
+        "correct": true
+      }
+    ],
+    "planned": [
+      {
+        "question": "高血压有哪些症状？",
+        "expected": [
+          [
+            "头晕",
+            "Q015"
+          ],
+          [
+            "脸红",
+            "Q015"
+          ]
+        ],
+        "query": "MATCH (d:Disease {name:'高血压'})-[r:HAS_SYMPTOM]->(n:Symptom) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+        "rows": [
+          [
+            "头晕",
+            "Q015"
+          ],
+          [
+            "脸红",
+            "Q015"
+          ]
+        ],
+        "status": "executed",
+        "usage": {
+          "completion_tokens": 22,
+          "prompt_tokens": 87,
+          "total_tokens": 109,
+          "prompt_tokens_details": {
+            "cached_tokens": 79
+          }
+        },
+        "correct": true
+      },
+      {
+        "question": "记录中糖尿病出现过哪些表现？",
+        "expected": [
+          [
+            "多饮",
+            "Q007"
+          ],
+          [
+            "多尿",
+            "Q007"
+          ],
+          [
+            "多食",
+            "Q007"
+          ],
+          [
+            "体重减轻",
+            "Q007"
+          ]
+        ],
+        "query": "MATCH (d:Disease {name:'糖尿病'})-[r:HAS_SYMPTOM]->(n:Symptom) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+        "rows": [
+          [
+            "体重减轻",
+            "Q007"
+          ],
+          [
+            "多尿",
+            "Q007"
+          ],
+          [
+            "多食",
+            "Q007"
+          ],
+          [
+            "多饮",
+            "Q007"
+          ]
+        ],
+        "status": "executed",
+        "usage": {
+          "completion_tokens": 22,
+          "prompt_tokens": 91,
+          "total_tokens": 113,
+          "prompt_tokens_details": {
+            "cached_tokens": 78
+          }
+        },
+        "correct": true
+      },
+      {
+        "question": "高血压有什么检查？",
+        "expected": [
+          [
+            "血压测定",
+            "Q012"
+          ],
+          [
+            "血压测定",
+            "Q013"
+          ]
+        ],
+        "query": "MATCH (d:Disease {name:'高血压'})-[r:RECOMMENDS_EXAM]->(n:Examination) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+        "rows": [
+          [
+            "血压测定",
+            "Q012"
+          ],
+          [
+            "血压测定",
+            "Q013"
+          ]
+        ],
+        "status": "executed",
+        "usage": {
+          "completion_tokens": 21,
+          "prompt_tokens": 87,
+          "total_tokens": 108,
+          "prompt_tokens_details": {
+            "cached_tokens": 78
+          }
+        },
+        "correct": true
+      },
+      {
+        "question": "关于高血压的问答提到过哪些药品？",
+        "expected": [
+          [
+            "党参",
+            "Q001"
+          ],
+          [
+            "丹参片",
+            "Q039"
+          ],
+          [
+            "乌鸡白凤丸",
+            "Q016"
+          ]
+        ],
+        "query": "MATCH (d:Disease {name:'高血压'})-[r:ASKS_ABOUT]->(n:Drug) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+        "rows": [
+          [
+            "丹参片",
+            "Q039"
+          ],
+          [
+            "乌鸡白凤丸",
+            "Q016"
+          ],
+          [
+            "党参",
+            "Q001"
+          ]
+        ],
+        "status": "executed",
+        "usage": {
+          "completion_tokens": 24,
+          "prompt_tokens": 92,
+          "total_tokens": 116,
+          "prompt_tokens_details": {
+            "cached_tokens": 78
+          }
+        },
+        "correct": true
+      },
+      {
+        "question": "糖尿病涉及几种不同症状？",
+        "expected": [
+          [
+            4
+          ]
+        ],
+        "query": "MATCH (d:Disease {name:'糖尿病'})-[r:HAS_SYMPTOM]->(n:Symptom) RETURN count(DISTINCT n.name) LIMIT 100",
+        "rows": [
+          [
+            4
+          ]
+        ],
+        "status": "executed",
+        "usage": {
+          "completion_tokens": 22,
+          "prompt_tokens": 89,
+          "total_tokens": 111,
+          "prompt_tokens_details": {
+            "cached_tokens": 78
+          }
+        },
+        "correct": true
+      },
+      {
+        "question": "提到头晕的疾病还提到了哪些检查？",
+        "expected": [
+          [
+            "血压测定",
+            "Q012"
+          ],
+          [
+            "血压测定",
+            "Q013"
+          ]
+        ],
+        "query": "MATCH (d:Disease {name:'头晕'})-[r:ASKS_ABOUT]->(n:Drug) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+        "rows": [],
+        "status": "executed",
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 93,
+          "total_tokens": 116,
+          "prompt_tokens_details": {
+            "cached_tokens": 78
+          }
+        },
+        "correct": false
+      },
+      {
+        "question": "高血压属于哪个科室？",
+        "expected": [],
+        "query": "NO_EVIDENCE",
+        "rows": [],
+        "status": "abstain",
+        "usage": {
+          "completion_tokens": 25,
+          "prompt_tokens": 88,
+          "total_tokens": 113,
+          "prompt_tokens_details": {
+            "cached_tokens": 79
+          }
+        },
+        "correct": true
+      }
+    ]
+  },
+  "both_databases": {
+    "question": "高血压有哪些症状？",
+    "query": "MATCH (d:Disease {name:'高血压'})-[r:HAS_SYMPTOM]->(n:Symptom)\nRETURN n.name, r.qa_id LIMIT 100",
+    "rows": [
+      [
+        "脸红",
+        "Q015"
+      ],
+      [
+        "头晕",
+        "Q015"
+      ]
+    ]
+  }
+}

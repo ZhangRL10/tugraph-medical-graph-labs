@@ -1,0 +1,570 @@
+{
+  "test": [
+    "Q004",
+    "Q007",
+    "Q013",
+    "Q015",
+    "Q028",
+    "Q039"
+  ],
+  "rule": {
+    "entities": {
+      "tp": 9,
+      "fp": 1,
+      "fn": 5,
+      "precision": 0.9,
+      "recall": 0.6428571428571429,
+      "f1": 0.75
+    },
+    "relations": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666
+    }
+  },
+  "runs": [
+    {
+      "prompt": 1,
+      "temperature": 0,
+      "invalid_records": 0,
+      "tokens": 334,
+      "predictions": {
+        "Q004": {
+          "entities": [],
+          "relations": []
+        },
+        "Q007": {
+          "entities": [],
+          "relations": []
+        },
+        "Q013": {
+          "entities": [],
+          "relations": []
+        },
+        "Q015": {
+          "entities": [],
+          "relations": []
+        },
+        "Q028": {
+          "entities": [],
+          "relations": []
+        },
+        "Q039": {
+          "entities": [],
+          "relations": []
+        }
+      },
+      "entities": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 14,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relations": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    {
+      "prompt": 1,
+      "temperature": 0.4,
+      "invalid_records": 0,
+      "tokens": 334,
+      "predictions": {
+        "Q004": {
+          "entities": [],
+          "relations": []
+        },
+        "Q007": {
+          "entities": [],
+          "relations": []
+        },
+        "Q013": {
+          "entities": [],
+          "relations": []
+        },
+        "Q015": {
+          "entities": [],
+          "relations": []
+        },
+        "Q028": {
+          "entities": [],
+          "relations": []
+        },
+        "Q039": {
+          "entities": [],
+          "relations": []
+        }
+      },
+      "entities": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 14,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relations": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    {
+      "prompt": 1,
+      "temperature": 0.8,
+      "invalid_records": 0,
+      "tokens": 332,
+      "predictions": {
+        "Q004": {
+          "entities": [],
+          "relations": []
+        },
+        "Q007": {
+          "entities": [],
+          "relations": []
+        },
+        "Q013": {
+          "entities": [],
+          "relations": []
+        },
+        "Q015": {
+          "entities": [],
+          "relations": []
+        },
+        "Q028": {
+          "entities": [],
+          "relations": []
+        },
+        "Q039": {
+          "entities": [],
+          "relations": []
+        }
+      },
+      "entities": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 14,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relations": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    {
+      "prompt": 2,
+      "temperature": 0,
+      "invalid_records": 0,
+      "tokens": 493,
+      "predictions": {
+        "Q004": {
+          "entities": [],
+          "relations": []
+        },
+        "Q007": {
+          "entities": [],
+          "relations": []
+        },
+        "Q013": {
+          "entities": [],
+          "relations": []
+        },
+        "Q015": {
+          "entities": [],
+          "relations": []
+        },
+        "Q028": {
+          "entities": [],
+          "relations": []
+        },
+        "Q039": {
+          "entities": [],
+          "relations": []
+        }
+      },
+      "entities": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 14,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relations": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    {
+      "prompt": 2,
+      "temperature": 0.4,
+      "invalid_records": 0,
+      "tokens": 672,
+      "predictions": {
+        "Q004": {
+          "entities": [],
+          "relations": []
+        },
+        "Q007": {
+          "entities": [
+            [
+              "糖尿病",
+              "Disease"
+            ],
+            [
+              "小便多",
+              "Symptom"
+            ],
+            [
+              "饭量大",
+              "Symptom"
+            ],
+            [
+              "体重减轻",
+              "Symptom"
+            ]
+          ],
+          "relations": [
+            [
+              "糖尿病",
+              "HAS_SYMPTOM",
+              "小便多"
+            ],
+            [
+              "糖尿病",
+              "HAS_SYMPTOM",
+              "饭量大"
+            ],
+            [
+              "糖尿病",
+              "HAS_SYMPTOM",
+              "体重减轻"
+            ]
+          ]
+        },
+        "Q013": {
+          "entities": [],
+          "relations": []
+        },
+        "Q015": {
+          "entities": [],
+          "relations": []
+        },
+        "Q028": {
+          "entities": [],
+          "relations": []
+        },
+        "Q039": {
+          "entities": [],
+          "relations": []
+        }
+      },
+      "entities": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 10,
+        "precision": 1.0,
+        "recall": 0.2857142857142857,
+        "f1": 0.4444444444444444
+      },
+      "relations": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.375,
+        "f1": 0.5454545454545454
+      }
+    },
+    {
+      "prompt": 2,
+      "temperature": 0.8,
+      "invalid_records": 0,
+      "tokens": 490,
+      "predictions": {
+        "Q004": {
+          "entities": [],
+          "relations": []
+        },
+        "Q007": {
+          "entities": [],
+          "relations": []
+        },
+        "Q013": {
+          "entities": [],
+          "relations": []
+        },
+        "Q015": {
+          "entities": [],
+          "relations": []
+        },
+        "Q028": {
+          "entities": [],
+          "relations": []
+        },
+        "Q039": {
+          "entities": [],
+          "relations": []
+        }
+      },
+      "entities": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 14,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relations": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    {
+      "prompt": 3,
+      "temperature": 0,
+      "invalid_records": 0,
+      "tokens": 680,
+      "predictions": {
+        "Q004": {
+          "entities": [],
+          "relations": []
+        },
+        "Q007": {
+          "entities": [],
+          "relations": []
+        },
+        "Q013": {
+          "entities": [],
+          "relations": []
+        },
+        "Q015": {
+          "entities": [],
+          "relations": []
+        },
+        "Q028": {
+          "entities": [
+            [
+              "原发性高血压",
+              "Disease"
+            ],
+            [
+              "怀孕",
+              "Disease"
+            ]
+          ],
+          "relations": [
+            [
+              "原发性高血压",
+              "ASKS_ABOUT",
+              "怀孕"
+            ]
+          ]
+        },
+        "Q039": {
+          "entities": [
+            [
+              "高血压",
+              "Disease"
+            ],
+            [
+              "丹参片",
+              "Drug"
+            ]
+          ],
+          "relations": [
+            [
+              "高血压",
+              "ASKS_ABOUT",
+              "丹参片"
+            ]
+          ]
+        }
+      },
+      "entities": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 11,
+        "precision": 0.75,
+        "recall": 0.21428571428571427,
+        "f1": 0.3333333333333333
+      },
+      "relations": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 7,
+        "precision": 0.5,
+        "recall": 0.125,
+        "f1": 0.2
+      }
+    },
+    {
+      "prompt": 3,
+      "temperature": 0.4,
+      "invalid_records": 0,
+      "tokens": 684,
+      "predictions": {
+        "Q004": {
+          "entities": [],
+          "relations": []
+        },
+        "Q007": {
+          "entities": [],
+          "relations": []
+        },
+        "Q013": {
+          "entities": [],
+          "relations": []
+        },
+        "Q015": {
+          "entities": [],
+          "relations": []
+        },
+        "Q028": {
+          "entities": [
+            [
+              "原发性高血压",
+              "Disease"
+            ],
+            [
+              "怀孕",
+              "Disease"
+            ]
+          ],
+          "relations": [
+            [
+              "原发性高血压",
+              "ASKS_ABOUT",
+              "怀孕"
+            ]
+          ]
+        },
+        "Q039": {
+          "entities": [
+            [
+              "高血压",
+              "Disease"
+            ],
+            [
+              "丹参片",
+              "Drug"
+            ]
+          ],
+          "relations": [
+            [
+              "高血压",
+              "ASKS_ABOUT",
+              "丹参片"
+            ]
+          ]
+        }
+      },
+      "entities": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 11,
+        "precision": 0.75,
+        "recall": 0.21428571428571427,
+        "f1": 0.3333333333333333
+      },
+      "relations": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 7,
+        "precision": 0.5,
+        "recall": 0.125,
+        "f1": 0.2
+      }
+    },
+    {
+      "prompt": 3,
+      "temperature": 0.8,
+      "invalid_records": 0,
+      "tokens": 605,
+      "predictions": {
+        "Q004": {
+          "entities": [],
+          "relations": []
+        },
+        "Q007": {
+          "entities": [],
+          "relations": []
+        },
+        "Q013": {
+          "entities": [],
+          "relations": []
+        },
+        "Q015": {
+          "entities": [],
+          "relations": []
+        },
+        "Q028": {
+          "entities": [],
+          "relations": []
+        },
+        "Q039": {
+          "entities": [
+            [
+              "高血压",
+              "Disease"
+            ],
+            [
+              "丹参片",
+              "Drug"
+            ]
+          ],
+          "relations": [
+            [
+              "高血压",
+              "ASKS_ABOUT",
+              "丹参片"
+            ]
+          ]
+        }
+      },
+      "entities": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 12,
+        "precision": 1.0,
+        "recall": 0.14285714285714285,
+        "f1": 0.25
+      },
+      "relations": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.125,
+        "f1": 0.2222222222222222
+      }
+    }
+  ]
+}

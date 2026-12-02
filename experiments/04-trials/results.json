@@ -1,0 +1,921 @@
+{
+  "studies": 24,
+  "chunks": 72,
+  "backends": {
+    "tugraph": {
+      "events": 48,
+      "runs": [
+        {
+          "gold": [
+            "NCT04243174"
+          ],
+          "exact": true,
+          "question": "2020年实际主要完成、使用短信干预的试验有哪些？",
+          "tokens": 349,
+          "budget": 5000,
+          "trace": [
+            "plan",
+            "query",
+            "validate",
+            "report"
+          ],
+          "start": "2020",
+          "end": "2020",
+          "model_terms": "短信干预",
+          "terms": "短信干预 SMS messaging text messages",
+          "attempts": [
+            {
+              "query": "MATCH (t:Trial)-[e:HAS_EVENT]->(m:Milestone {id:'primary'}) WHERE e.year >= '2020' AND e.year <= '2020' AND e.status = 'ACTUAL' RETURN t.id LIMIT 100",
+              "verified": true
+            }
+          ],
+          "graph_ids": [
+            "NCT03102424",
+            "NCT03353350",
+            "NCT03620357",
+            "NCT03684642",
+            "NCT04150107",
+            "NCT04219124",
+            "NCT04232995",
+            "NCT04243174"
+          ],
+          "vector_only": [
+            "NCT04243174"
+          ],
+          "hybrid_candidates": [
+            "NCT04243174"
+          ],
+          "answers": [
+            {
+              "id": "NCT04243174",
+              "field": "interventions",
+              "text": "SMS Messaging",
+              "score": 0.9999999999999999,
+              "title": "The Use of Short SMS Messaging With Type 2 Diabetes (T2DM)",
+              "primary": {
+                "date": "2020-03-01",
+                "type": "ACTUAL"
+              },
+              "interventions": [
+                "SMS Messaging"
+              ],
+              "url": "https://clinicaltrials.gov/study/NCT04243174"
+            }
+          ]
+        },
+        {
+          "gold": [
+            "NCT05015946"
+          ],
+          "exact": true,
+          "question": "2021年实际主要完成、研究手球训练的试验有哪些？",
+          "tokens": 350,
+          "budget": 5000,
+          "trace": [
+            "plan",
+            "query",
+            "validate",
+            "report"
+          ],
+          "start": "2021",
+          "end": "2021",
+          "model_terms": "handball training trial",
+          "terms": "handball training trial handball exercise",
+          "attempts": [
+            {
+              "query": "MATCH (t:Trial)-[e:HAS_EVENT]->(m:Milestone {id:'primary'}) WHERE e.year >= '2021' AND e.year <= '2021' AND e.status = 'ACTUAL' RETURN t.id LIMIT 100",
+              "verified": true
+            }
+          ],
+          "graph_ids": [
+            "NCT03596983",
+            "NCT03732690",
+            "NCT03798054",
+            "NCT03969719",
+            "NCT04269668",
+            "NCT04869800",
+            "NCT05015946",
+            "NCT05026424"
+          ],
+          "vector_only": [
+            "NCT05015946",
+            "NCT04232995"
+          ],
+          "hybrid_candidates": [
+            "NCT05015946"
+          ],
+          "answers": [
+            {
+              "id": "NCT05015946",
+              "field": "interventions",
+              "text": "Small-sided team handball training",
+              "score": 0.9152887634082437,
+              "title": "Handball-based Exercise and Type 2 Diabetes",
+              "primary": {
+                "date": "2021-12-15",
+                "type": "ACTUAL"
+              },
+              "interventions": [
+                "Small-sided team handball training"
+              ],
+              "url": "https://clinicaltrials.gov/study/NCT05015946"
+            }
+          ]
+        },
+        {
+          "gold": [
+            "NCT04524832"
+          ],
+          "exact": true,
+          "question": "2022年实际主要完成、研究口服司美格鲁肽的试验有哪些？",
+          "tokens": 370,
+          "budget": 5000,
+          "trace": [
+            "plan",
+            "query",
+            "validate",
+            "report"
+          ],
+          "start": "2022",
+          "end": "2022",
+          "model_terms": "司美格鲁肽口服试验",
+          "terms": "司美格鲁肽口服试验 semaglutide oral",
+          "attempts": [
+            {
+              "query": "MATCH (t:Trial)-[e:HAS_EVENT]->(m:Milestone {id:'primary'}) WHERE e.year >= '2022' AND e.year <= '2022' AND e.status = 'ACTUAL' RETURN t.id LIMIT 100",
+              "verified": true
+            }
+          ],
+          "graph_ids": [
+            "NCT02949739",
+            "NCT03991299",
+            "NCT04289753",
+            "NCT04524832",
+            "NCT04558827",
+            "NCT04710940",
+            "NCT04861324",
+            "NCT05295160"
+          ],
+          "vector_only": [
+            "NCT04524832",
+            "NCT04219124",
+            "NCT05026424"
+          ],
+          "hybrid_candidates": [
+            "NCT04524832"
+          ],
+          "answers": [
+            {
+              "id": "NCT04524832",
+              "field": "interventions",
+              "text": "Oral semaglutide",
+              "score": 0.9976373139152265,
+              "title": "Research Study Comparing New Tablets of Semaglutide in New Doses, in Healthy People",
+              "primary": {
+                "date": "2022-02-25",
+                "type": "ACTUAL"
+              },
+              "interventions": [
+                "Oral semaglutide"
+              ],
+              "url": "https://clinicaltrials.gov/study/NCT04524832"
+            }
+          ]
+        },
+        {
+          "gold": [],
+          "exact": true,
+          "question": "2019年实际主要完成、研究口服司美格鲁肽的试验有哪些？",
+          "tokens": 235,
+          "budget": 5000,
+          "trace": [
+            "plan",
+            "query",
+            "validate",
+            "report"
+          ],
+          "start": "2019",
+          "end": "2019",
+          "model_terms": "司美格鲁肽口服试验",
+          "terms": "司美格鲁肽口服试验 semaglutide oral",
+          "attempts": [
+            {
+              "query": "MATCH (t:Trial)-[e:HAS_EVENT]->(m:Milestone {id:'primary'}) WHERE e.year >= '2019' AND e.year <= '2019' AND e.status = 'ACTUAL' RETURN t.id LIMIT 100",
+              "verified": true
+            }
+          ],
+          "graph_ids": [],
+          "vector_only": [
+            "NCT04524832",
+            "NCT04219124",
+            "NCT05026424"
+          ],
+          "hybrid_candidates": [],
+          "answers": []
+        },
+        {
+          "gold": [
+            "NCT03620357"
+          ],
+          "exact": true,
+          "question": "2020年主要完成、关于连续葡萄糖监测的研究？",
+          "tokens": 362,
+          "budget": 5000,
+          "trace": [
+            "plan",
+            "query",
+            "validate",
+            "report"
+          ],
+          "start": "2020",
+          "end": "2020",
+          "model_terms": "continuous glucose monitoring",
+          "terms": "continuous glucose monitoring glucose monitoring",
+          "attempts": [
+            {
+              "query": "MATCH (t:Trial)-[e:HAS_EVENT]->(m:Milestone {id:'primary'}) WHERE e.year >= '2020' AND e.year <= '2020' AND e.status = 'ACTUAL' RETURN t.id LIMIT 100",
+              "verified": true
+            }
+          ],
+          "graph_ids": [
+            "NCT03102424",
+            "NCT03353350",
+            "NCT03620357",
+            "NCT03684642",
+            "NCT04150107",
+            "NCT04219124",
+            "NCT04232995",
+            "NCT04243174"
+          ],
+          "vector_only": [
+            "NCT03620357",
+            "NCT05015946"
+          ],
+          "hybrid_candidates": [
+            "NCT03620357"
+          ],
+          "answers": [
+            {
+              "id": "NCT03620357",
+              "field": "title",
+              "text": "Continuous Glucose Monitoring & Management In Type 2 Diabetes (T2D)",
+              "score": 0.967100318488671,
+              "title": "Continuous Glucose Monitoring & Management In Type 2 Diabetes (T2D)",
+              "primary": {
+                "date": "2020-05-27",
+                "type": "ACTUAL"
+              },
+              "interventions": [
+                "CGM",
+                "SMBG"
+              ],
+              "url": "https://clinicaltrials.gov/study/NCT03620357"
+            }
+          ]
+        },
+        {
+          "gold": [
+            "NCT03596983"
+          ],
+          "exact": true,
+          "question": "2021年主要完成、探讨延长睡眠的研究？",
+          "tokens": 375,
+          "budget": 5000,
+          "trace": [
+            "plan",
+            "query",
+            "validate",
+            "report"
+          ],
+          "start": "2021",
+          "end": "2021",
+          "model_terms": "英文检索词：extend sleep",
+          "terms": "英文检索词：extend sleep sleep",
+          "attempts": [
+            {
+              "query": "MATCH (t:Trial)-[e:HAS_EVENT]->(m:Milestone {id:'primary'}) WHERE e.year >= '2021' AND e.year <= '2021' AND e.status = 'ACTUAL' RETURN t.id LIMIT 100",
+              "verified": true
+            }
+          ],
+          "graph_ids": [
+            "NCT03596983",
+            "NCT03732690",
+            "NCT03798054",
+            "NCT03969719",
+            "NCT04269668",
+            "NCT04869800",
+            "NCT05015946",
+            "NCT05026424"
+          ],
+          "vector_only": [
+            "NCT03596983",
+            "NCT04861324"
+          ],
+          "hybrid_candidates": [
+            "NCT03596983"
+          ],
+          "answers": [
+            {
+              "id": "NCT03596983",
+              "field": "summary",
+              "text": "This pilot study will test the acceptability and feasibility of a sleep extension intervention in community-dwelling, short-sleeping, racially/ethnically diverse middle-aged adults with MetS. Baseline sleep habits will be assessed and used to guide individualized strategies to extend sleep. A 1-group pretest-posttest study design will test the efficacy of this 18-week study (2 weeks of baseline data collection, 1 week of study intervention planning, 12 weeks of sleep intervention delivery, final",
+              "score": 0.9433872112214265,
+              "title": "P20 Extending Sleep to Reverse Metabolic Syndrome",
+              "primary": {
+                "date": "2021-06-04",
+                "type": "ACTUAL"
+              },
+              "interventions": [
+                "Sleep Intervention",
+                "Week 2 Intervention"
+              ],
+              "url": "https://clinicaltrials.gov/study/NCT03596983"
+            }
+          ]
+        },
+        {
+          "gold": [
+            "NCT03991299"
+          ],
+          "exact": false,
+          "question": "2022年主要完成、研究肉毒毒素的试验？",
+          "tokens": 494,
+          "budget": 5000,
+          "trace": [
+            "plan",
+            "query",
+            "validate",
+            "report"
+          ],
+          "start": "2022",
+          "end": "2022",
+          "model_terms": "botulinum toxin intervention",
+          "terms": "botulinum toxin intervention botulinum toxin Botox",
+          "attempts": [
+            {
+              "query": "MATCH (t:Trial)-[e:HAS_EVENT]->(m:Milestone {id:'primary'}) WHERE e.year >= '2022' AND e.year <= '2022' AND e.status = 'ACTUAL' RETURN t.id LIMIT 100",
+              "verified": true
+            }
+          ],
+          "graph_ids": [
+            "NCT02949739",
+            "NCT03991299",
+            "NCT04289753",
+            "NCT04524832",
+            "NCT04558827",
+            "NCT04710940",
+            "NCT04861324",
+            "NCT05295160"
+          ],
+          "vector_only": [
+            "NCT03596983",
+            "NCT04861324",
+            "NCT04710940"
+          ],
+          "hybrid_candidates": [
+            "NCT04861324",
+            "NCT04710940",
+            "NCT03991299"
+          ],
+          "answers": [
+            {
+              "id": "NCT04861324",
+              "field": "interventions",
+              "text": "Dietary Intervention",
+              "score": 0.7295696968942365,
+              "title": "Effects of a Lifestyle Intervention on Gestational Diabetes Management",
+              "primary": {
+                "date": "2022-12-31",
+                "type": "ACTUAL"
+              },
+              "interventions": [
+                "Dietary Intervention"
+              ],
+              "url": "https://clinicaltrials.gov/study/NCT04861324"
+            },
+            {
+              "id": "NCT04710940",
+              "field": "title",
+              "text": "Development and Feasibility Testing of DM-BOOST Intervention.",
+              "score": 0.537031156654982,
+              "title": "Development and Feasibility Testing of DM-BOOST Intervention.",
+              "primary": {
+                "date": "2022-11-01",
+                "type": "ACTUAL"
+              },
+              "interventions": [
+                "Diabetes BOOST",
+                "Usual Care"
+              ],
+              "url": "https://clinicaltrials.gov/study/NCT04710940"
+            },
+            {
+              "id": "NCT03991299",
+              "field": "interventions",
+              "text": "Botox 200 UNT Injection",
+              "score": 0.48474461551953424,
+              "title": "Investigating Effects of BOTOX on Weight Loss and Glucose Tolerance in Obese, Type 2 Diabetic Subjects",
+              "primary": {
+                "date": "2022-02-11",
+                "type": "ACTUAL"
+              },
+              "interventions": [
+                "Botox 200 UNT Injection"
+              ],
+              "url": "https://clinicaltrials.gov/study/NCT03991299"
+            }
+          ]
+        }
+      ]
+    },
+    "neo4j": {
+      "events": 48,
+      "runs": [
+        {
+          "gold": [
+            "NCT04243174"
+          ],
+          "exact": true,
+          "question": "2020年实际主要完成、使用短信干预的试验有哪些？",
+          "tokens": 349,
+          "budget": 5000,
+          "trace": [
+            "plan",
+            "query",
+            "validate",
+            "report"
+          ],
+          "start": "2020",
+          "end": "2020",
+          "model_terms": "短信干预",
+          "terms": "短信干预 SMS messaging text messages",
+          "attempts": [
+            {
+              "query": "MATCH (t:Trial)-[e:HAS_EVENT]->(m:Milestone {id:'primary'}) WHERE e.year >= '2020' AND e.year <= '2020' AND e.status = 'ACTUAL' RETURN t.id LIMIT 100",
+              "verified": true
+            }
+          ],
+          "graph_ids": [
+            "NCT03102424",
+            "NCT03353350",
+            "NCT03620357",
+            "NCT03684642",
+            "NCT04150107",
+            "NCT04219124",
+            "NCT04232995",
+            "NCT04243174"
+          ],
+          "vector_only": [
+            "NCT04243174"
+          ],
+          "hybrid_candidates": [
+            "NCT04243174"
+          ],
+          "answers": [
+            {
+              "id": "NCT04243174",
+              "field": "interventions",
+              "text": "SMS Messaging",
+              "score": 0.9999999999999999,
+              "title": "The Use of Short SMS Messaging With Type 2 Diabetes (T2DM)",
+              "primary": {
+                "date": "2020-03-01",
+                "type": "ACTUAL"
+              },
+              "interventions": [
+                "SMS Messaging"
+              ],
+              "url": "https://clinicaltrials.gov/study/NCT04243174"
+            }
+          ]
+        },
+        {
+          "gold": [
+            "NCT05015946"
+          ],
+          "exact": true,
+          "question": "2021年实际主要完成、研究手球训练的试验有哪些？",
+          "tokens": 350,
+          "budget": 5000,
+          "trace": [
+            "plan",
+            "query",
+            "validate",
+            "report"
+          ],
+          "start": "2021",
+          "end": "2021",
+          "model_terms": "handball training trial",
+          "terms": "handball training trial handball exercise",
+          "attempts": [
+            {
+              "query": "MATCH (t:Trial)-[e:HAS_EVENT]->(m:Milestone {id:'primary'}) WHERE e.year >= '2021' AND e.year <= '2021' AND e.status = 'ACTUAL' RETURN t.id LIMIT 100",
+              "verified": true
+            }
+          ],
+          "graph_ids": [
+            "NCT03596983",
+            "NCT03732690",
+            "NCT03798054",
+            "NCT03969719",
+            "NCT04269668",
+            "NCT04869800",
+            "NCT05015946",
+            "NCT05026424"
+          ],
+          "vector_only": [
+            "NCT05015946",
+            "NCT04232995"
+          ],
+          "hybrid_candidates": [
+            "NCT05015946"
+          ],
+          "answers": [
+            {
+              "id": "NCT05015946",
+              "field": "interventions",
+              "text": "Small-sided team handball training",
+              "score": 0.9152887634082437,
+              "title": "Handball-based Exercise and Type 2 Diabetes",
+              "primary": {
+                "date": "2021-12-15",
+                "type": "ACTUAL"
+              },
+              "interventions": [
+                "Small-sided team handball training"
+              ],
+              "url": "https://clinicaltrials.gov/study/NCT05015946"
+            }
+          ]
+        },
+        {
+          "gold": [
+            "NCT04524832"
+          ],
+          "exact": true,
+          "question": "2022年实际主要完成、研究口服司美格鲁肽的试验有哪些？",
+          "tokens": 370,
+          "budget": 5000,
+          "trace": [
+            "plan",
+            "query",
+            "validate",
+            "report"
+          ],
+          "start": "2022",
+          "end": "2022",
+          "model_terms": "司美格鲁肽口服试验",
+          "terms": "司美格鲁肽口服试验 semaglutide oral",
+          "attempts": [
+            {
+              "query": "MATCH (t:Trial)-[e:HAS_EVENT]->(m:Milestone {id:'primary'}) WHERE e.year >= '2022' AND e.year <= '2022' AND e.status = 'ACTUAL' RETURN t.id LIMIT 100",
+              "verified": true
+            }
+          ],
+          "graph_ids": [
+            "NCT02949739",
+            "NCT03991299",
+            "NCT04289753",
+            "NCT04524832",
+            "NCT04558827",
+            "NCT04710940",
+            "NCT04861324",
+            "NCT05295160"
+          ],
+          "vector_only": [
+            "NCT04524832",
+            "NCT04219124",
+            "NCT05026424"
+          ],
+          "hybrid_candidates": [
+            "NCT04524832"
+          ],
+          "answers": [
+            {
+              "id": "NCT04524832",
+              "field": "interventions",
+              "text": "Oral semaglutide",
+              "score": 0.9976373139152265,
+              "title": "Research Study Comparing New Tablets of Semaglutide in New Doses, in Healthy People",
+              "primary": {
+                "date": "2022-02-25",
+                "type": "ACTUAL"
+              },
+              "interventions": [
+                "Oral semaglutide"
+              ],
+              "url": "https://clinicaltrials.gov/study/NCT04524832"
+            }
+          ]
+        },
+        {
+          "gold": [],
+          "exact": true,
+          "question": "2019年实际主要完成、研究口服司美格鲁肽的试验有哪些？",
+          "tokens": 235,
+          "budget": 5000,
+          "trace": [
+            "plan",
+            "query",
+            "validate",
+            "report"
+          ],
+          "start": "2019",
+          "end": "2019",
+          "model_terms": "司美格鲁肽口服试验",
+          "terms": "司美格鲁肽口服试验 semaglutide oral",
+          "attempts": [
+            {
+              "query": "MATCH (t:Trial)-[e:HAS_EVENT]->(m:Milestone {id:'primary'}) WHERE e.year >= '2019' AND e.year <= '2019' AND e.status = 'ACTUAL' RETURN t.id LIMIT 100",
+              "verified": true
+            }
+          ],
+          "graph_ids": [],
+          "vector_only": [
+            "NCT04524832",
+            "NCT04219124",
+            "NCT05026424"
+          ],
+          "hybrid_candidates": [],
+          "answers": []
+        },
+        {
+          "gold": [
+            "NCT03620357"
+          ],
+          "exact": true,
+          "question": "2020年主要完成、关于连续葡萄糖监测的研究？",
+          "tokens": 362,
+          "budget": 5000,
+          "trace": [
+            "plan",
+            "query",
+            "validate",
+            "report"
+          ],
+          "start": "2020",
+          "end": "2020",
+          "model_terms": "continuous glucose monitoring",
+          "terms": "continuous glucose monitoring glucose monitoring",
+          "attempts": [
+            {
+              "query": "MATCH (t:Trial)-[e:HAS_EVENT]->(m:Milestone {id:'primary'}) WHERE e.year >= '2020' AND e.year <= '2020' AND e.status = 'ACTUAL' RETURN t.id LIMIT 100",
+              "verified": true
+            }
+          ],
+          "graph_ids": [
+            "NCT03102424",
+            "NCT03353350",
+            "NCT03620357",
+            "NCT03684642",
+            "NCT04150107",
+            "NCT04219124",
+            "NCT04232995",
+            "NCT04243174"
+          ],
+          "vector_only": [
+            "NCT03620357",
+            "NCT05015946"
+          ],
+          "hybrid_candidates": [
+            "NCT03620357"
+          ],
+          "answers": [
+            {
+              "id": "NCT03620357",
+              "field": "title",
+              "text": "Continuous Glucose Monitoring & Management In Type 2 Diabetes (T2D)",
+              "score": 0.967100318488671,
+              "title": "Continuous Glucose Monitoring & Management In Type 2 Diabetes (T2D)",
+              "primary": {
+                "date": "2020-05-27",
+                "type": "ACTUAL"
+              },
+              "interventions": [
+                "CGM",
+                "SMBG"
+              ],
+              "url": "https://clinicaltrials.gov/study/NCT03620357"
+            }
+          ]
+        },
+        {
+          "gold": [
+            "NCT03596983"
+          ],
+          "exact": true,
+          "question": "2021年主要完成、探讨延长睡眠的研究？",
+          "tokens": 375,
+          "budget": 5000,
+          "trace": [
+            "plan",
+            "query",
+            "validate",
+            "report"
+          ],
+          "start": "2021",
+          "end": "2021",
+          "model_terms": "英文检索词：extend sleep",
+          "terms": "英文检索词：extend sleep sleep",
+          "attempts": [
+            {
+              "query": "MATCH (t:Trial)-[e:HAS_EVENT]->(m:Milestone {id:'primary'}) WHERE e.year >= '2021' AND e.year <= '2021' AND e.status = 'ACTUAL' RETURN t.id LIMIT 100",
+              "verified": true
+            }
+          ],
+          "graph_ids": [
+            "NCT03596983",
+            "NCT03732690",
+            "NCT03798054",
+            "NCT03969719",
+            "NCT04269668",
+            "NCT04869800",
+            "NCT05015946",
+            "NCT05026424"
+          ],
+          "vector_only": [
+            "NCT03596983",
+            "NCT04861324"
+          ],
+          "hybrid_candidates": [
+            "NCT03596983"
+          ],
+          "answers": [
+            {
+              "id": "NCT03596983",
+              "field": "summary",
+              "text": "This pilot study will test the acceptability and feasibility of a sleep extension intervention in community-dwelling, short-sleeping, racially/ethnically diverse middle-aged adults with MetS. Baseline sleep habits will be assessed and used to guide individualized strategies to extend sleep. A 1-group pretest-posttest study design will test the efficacy of this 18-week study (2 weeks of baseline data collection, 1 week of study intervention planning, 12 weeks of sleep intervention delivery, final",
+              "score": 0.9433872112214265,
+              "title": "P20 Extending Sleep to Reverse Metabolic Syndrome",
+              "primary": {
+                "date": "2021-06-04",
+                "type": "ACTUAL"
+              },
+              "interventions": [
+                "Sleep Intervention",
+                "Week 2 Intervention"
+              ],
+              "url": "https://clinicaltrials.gov/study/NCT03596983"
+            }
+          ]
+        },
+        {
+          "gold": [
+            "NCT03991299"
+          ],
+          "exact": false,
+          "question": "2022年主要完成、研究肉毒毒素的试验？",
+          "tokens": 494,
+          "budget": 5000,
+          "trace": [
+            "plan",
+            "query",
+            "validate",
+            "report"
+          ],
+          "start": "2022",
+          "end": "2022",
+          "model_terms": "botulinum toxin intervention",
+          "terms": "botulinum toxin intervention botulinum toxin Botox",
+          "attempts": [
+            {
+              "query": "MATCH (t:Trial)-[e:HAS_EVENT]->(m:Milestone {id:'primary'}) WHERE e.year >= '2022' AND e.year <= '2022' AND e.status = 'ACTUAL' RETURN t.id LIMIT 100",
+              "verified": true
+            }
+          ],
+          "graph_ids": [
+            "NCT02949739",
+            "NCT03991299",
+            "NCT04289753",
+            "NCT04524832",
+            "NCT04558827",
+            "NCT04710940",
+            "NCT04861324",
+            "NCT05295160"
+          ],
+          "vector_only": [
+            "NCT03596983",
+            "NCT04861324",
+            "NCT04710940"
+          ],
+          "hybrid_candidates": [
+            "NCT04861324",
+            "NCT04710940",
+            "NCT03991299"
+          ],
+          "answers": [
+            {
+              "id": "NCT04861324",
+              "field": "interventions",
+              "text": "Dietary Intervention",
+              "score": 0.7295696968942365,
+              "title": "Effects of a Lifestyle Intervention on Gestational Diabetes Management",
+              "primary": {
+                "date": "2022-12-31",
+                "type": "ACTUAL"
+              },
+              "interventions": [
+                "Dietary Intervention"
+              ],
+              "url": "https://clinicaltrials.gov/study/NCT04861324"
+            },
+            {
+              "id": "NCT04710940",
+              "field": "title",
+              "text": "Development and Feasibility Testing of DM-BOOST Intervention.",
+              "score": 0.537031156654982,
+              "title": "Development and Feasibility Testing of DM-BOOST Intervention.",
+              "primary": {
+                "date": "2022-11-01",
+                "type": "ACTUAL"
+              },
+              "interventions": [
+                "Diabetes BOOST",
+                "Usual Care"
+              ],
+              "url": "https://clinicaltrials.gov/study/NCT04710940"
+            },
+            {
+              "id": "NCT03991299",
+              "field": "interventions",
+              "text": "Botox 200 UNT Injection",
+              "score": 0.48474461551953424,
+              "title": "Investigating Effects of BOTOX on Weight Loss and Glucose Tolerance in Obese, Type 2 Diabetic Subjects",
+              "primary": {
+                "date": "2022-02-11",
+                "type": "ACTUAL"
+              },
+              "interventions": [
+                "Botox 200 UNT Injection"
+              ],
+              "url": "https://clinicaltrials.gov/study/NCT03991299"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "retry_demo": {
+    "question": "2020年实际主要完成、使用短信干预的试验有哪些？",
+    "tokens": 593,
+    "budget": 5000,
+    "trace": [
+      "plan",
+      "query",
+      "validate",
+      "report"
+    ],
+    "start": "2020",
+    "end": "2020",
+    "model_terms": "短信干预",
+    "terms": "短信干预 SMS messaging text messages",
+    "attempts": [
+      {
+        "query": "MATCH (t:Trial)-[e:INVALID_EVENT]->(m:Milestone {id:'primary'}) WHERE e.year >= '2020' AND e.year <= '2020' AND e.status = 'ACTUAL' RETURN t.id",
+        "error": "Unknown query token: INVALID_EVENT"
+      },
+      {
+        "query": "MATCH (t:Trial)-[e:HAS_EVENT]->(m:Milestone {id:'primary'}) WHERE e.year >= '2020' AND e.year <= '2020' AND e.status = 'ACTUAL' RETURN t.id LIMIT 100",
+        "verified": true
+      }
+    ],
+    "graph_ids": [
+      "NCT03102424",
+      "NCT03353350",
+      "NCT03620357",
+      "NCT03684642",
+      "NCT04150107",
+      "NCT04219124",
+      "NCT04232995",
+      "NCT04243174"
+    ],
+    "vector_only": [
+      "NCT04243174"
+    ],
+    "hybrid_candidates": [
+      "NCT04243174"
+    ],
+    "answers": [
+      {
+        "id": "NCT04243174",
+        "field": "interventions",
+        "text": "SMS Messaging",
+        "score": 0.9999999999999999,
+        "title": "The Use of Short SMS Messaging With Type 2 Diabetes (T2DM)",
+        "primary": {
+          "date": "2020-03-01",
+          "type": "ACTUAL"
+        },
+        "interventions": [
+          "SMS Messaging"
+        ],
+        "url": "https://clinicaltrials.gov/study/NCT04243174"
+      }
+    ]
+  },
+  "budget_demo": {
+    "budget": 50,
+    "spent": 0,
+    "stop": "Token budget exhausted before model call"
+  }
+}

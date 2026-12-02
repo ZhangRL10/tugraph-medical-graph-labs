@@ -41,6 +41,12 @@ MATCH (d:Disease {name:'高血压'})-[r:HAS_SYMPTOM]->(n:Symptom)
 RETURN n.name, r.qa_id LIMIT 100
 ```
 
+为核对模型直接生成的查询，我们在本地 API 交互页用同一问题“高血压有哪些症状？”分别请求两个数据库，均选择 `mode=schema`。两次响应的执行状态都是 `executed`，均从证据 `Q015` 返回“头晕”和“脸红”。这些词来自本次问答语料。截图保留了请求中的数据库、生成的 Cypher 和实际返回的记录，可逐项对照。
+
+![TuGraph 执行模型直接生成的 Cypher，返回两个症状及其证据编号](images/experiment-03-direct-tugraph.png)
+
+![Neo4j 在同一问题上执行模型直接生成的 Cypher，返回相同记录](images/experiment-03-direct-neo4j.png)
+
 交互页默认使用受约束模式：模型先选择查询意图和实体，应用再构造对应的只读查询。它支持症状、检查、提及药品、计数及经症状反查检查的路径。对缺少对应关系的科室或剂量问题，页面显示当前语料无法提供答案。命令行的 `--mode schema` 可单独检验模型直接写 Cypher 的能力。
 
 ![缺少科室关系时的问答结果](images/experiment-03-abstain.png)

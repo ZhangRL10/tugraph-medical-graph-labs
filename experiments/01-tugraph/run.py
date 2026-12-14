@@ -73,7 +73,7 @@ def encoded(value):
     return base64.b64encode(value.encode()).decode()
 
 
-def run(config, tables):
+def run(config, tables, *, import_only=False):
     password = os.environ.get("TUGRAPH_PASSWORD") or getpass.getpass("TuGraph password: ")
     token = post("/login", {"user": os.environ.get("TUGRAPH_USER", "admin"), "password": password})["jwt"]
     evidence = []
@@ -118,6 +118,9 @@ def run(config, tables):
     query("MATCH (d:Drug) RETURN count(d) AS drugs", step="Imported drugs")
     query("MATCH (r:Reaction) RETURN count(r) AS reactions", step="Imported reactions")
     query("MATCH ()-[e:LISTS]->() RETURN count(e) AS links", step="Imported links")
+
+    if import_only:
+        return {label: len(rows) for label, rows in tables.items()}
 
     test_id = "DEMO_" + uuid.uuid4().hex[:12]
     demo = f"(d:Drug {{id:'{test_id}'}})"

@@ -1,6 +1,8 @@
 """Verify the SIDER pilot, run PageRank and node2vec, and record inspectable evidence."""
 
 import json
+from tempfile import NamedTemporaryFile
+from pathlib import Path
 
 import numpy as np
 
@@ -12,7 +14,7 @@ TRAINING = dict(seed=42, p=1.0, q=2.0, walks=6, length=32, dimensions=64, window
 OUTPUT = HERE.parents[1] / "data" / "processed" / GRAPH
 
 
-def main():
+def main(*, save_report=True):
     query = connect()
     records = import_verified(query)
     drugs = dict(records["Drug"])
@@ -84,7 +86,12 @@ def main():
                   node2vec=dict(**TRAINING, negative=5, workers=1, vectors=list(vectors.shape),
                                 anchor=ANCHOR, nearest=top_drugs), cypher=evidence)
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(OUTPUT / "embeddings.npz", ids=np.asarray(nodes), vectors=vectors)
+    with NamedTemporaryFile(dir=OUTPUT, suffix=".npz", delete=False) as staged:
+        np.savez_compressed(staged, ids=np.asarray(nodes), vectors=vectors)
+    Path(staged.name).replace(OUTPUT / "embeddings.npz")
+    if not save_report:
+        return {"counts": result["counts"], "vectors": result["node2vec"]["vectors"],
+                "iterations": iterations, "nearest": top_drugs}
     result_path = HERE / "results.json"
     result_path.with_suffix(".tmp").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     result_path.with_suffix(".tmp").replace(result_path)

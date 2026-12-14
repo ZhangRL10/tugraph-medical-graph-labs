@@ -1,4 +1,41 @@
-# TuGraph 医疗图实验
+# 医图研习室 · 医疗知识图谱实验平台
+
+在同一工作台中探索 SIDER 关联图、运行图算法、查询中文问答语料和临床试验登记。平台将运行结果和来源随查询保存，便于对照不同方法和数据库的输出。
+
+![工作台显示四个实验子图的实时规模、药品关联与最近查询](reports/images/platform-overview.png)
+
+## 在 Windows 上启动
+
+本项目使用 Python 3.12、Node.js 24（含 npm）、PowerShell 和 Docker Desktop 的 Linux 容器。启用 Docker Desktop 后，在仓库根目录执行下列命令。首次安装或依赖更新时使用 `-Setup`。脚本会安装依赖、构建 Vue 页面、启动两套数据库和本地模型，然后在终端提示输入本机 TuGraph 密码。
+
+```powershell
+.\start-platform.ps1 -Setup
+```
+
+看到 8094 服务就绪后打开[平台工作台](http://127.0.0.1:8094/)。首次使用新数据库时，进入“数据集管理”，按顺序对四个数据源执行“导入并校验”，再点击“训练向量”。已有数据会先与源记录核对。模型、语料和 SIDER 原始文件需要联网下载。后续启动运行 `.\start-platform.ps1` 即可。终端按 Ctrl+C 可停止网页服务。GitHub 提供源码与实验报告，交互平台在本机运行。
+
+| 入口 | 可复现的操作 |
+|---|---|
+| [图谱管理](http://127.0.0.1:8094/?lab=1) | 选择药品查看关联子图与完整反应列表。在个人练习图新建药品、反应和关联，可编辑属性，删除节点前先解除关联。 |
+| [图算法分析](http://127.0.0.1:8094/?lab=2) | 在 TuGraph 上执行 PageRank，或选择任意已训练药品计算 Node2Vec 近邻、交集与 Jaccard 系数。 |
+| [医疗语料问答](http://127.0.0.1:8094/?lab=3) | 在四种查询方法和两套数据库之间切换，核对返回原句、编号和 Cypher。 |
+| [临床试验检索](http://127.0.0.1:8094/?lab=4) | 限定实际主要完成年份，查阅登记编号、干预、来源字段及执行过程。 |
+| [查询历史](http://127.0.0.1:8094/?lab=5) | 按关键词、实验筛选并分页，点击详情读取当时的结果、语句、状态、耗时和模型用量。 |
+| [实验评测](http://127.0.0.1:8094/?lab=7) | 对照四份报告对应的归档评测和图表。重新查询的结果从查询历史查看。 |
+
+## 平台结构与数据保存
+
+Vue 3、TypeScript 与 Element Plus 构成[前端](frontend/src)，G6 绘制可拖动、缩放的样本子图，ECharts 显示排名和评测数据。FastAPI 通过同一地址提供构建后的页面与 [API](http://127.0.0.1:8094/docs)，[后端](backend/main.py)复用四个实验的建图、查询和训练逻辑。开发前端时可另开终端运行 `npm.cmd --prefix frontend run dev`，开发服务器将接口请求转发至 8094。
+
+| 存储位置 | 保存内容 |
+|---|---|
+| Docker 命名卷 | TuGraph 与 Neo4j 的图数据。四个实验各有来源图，练习记录位于独立的 TuGraph 子图 `teaching_workspace`。 |
+| `data/platform/history.sqlite3` | SQLAlchemy 管理的本机账户、会话及操作记录。每次运行先写入处理中状态，完成后更新结果。单进程服务启动时把上次遗留的处理中记录标记为中断。 |
+| `data/processed/sider_lab02_pilot/embeddings.npz` | 节点编号和训练后的向量。平台训练结束后替换索引文件，保留报告所引用的评测批次。 |
+
+默认以本机访客身份使用，浏览器会话有效期为 30 天。要在清除浏览器数据后继续访问记录，请先在左下角注册，当前访客记录会归入新账户。登录已有账号会切换到该账号的记录。密码以独立随机盐及 scrypt 摘要保存。历史与练习图按用户隔离，课程数据和训练索引供本机账户共用。备份时应同时保留 SQLite 文件与图数据库卷。历史、登录凭据、数据库卷、原始语料及构建产物均留在本机。
+
+![重新启动后由历史详情读回的临床试验查询](reports/images/platform-history.png)
 
 [四次实验工作清单与数据集选题](PROJECT_CHECKLIST.md)列出了每次实验的要求、实现任务、报告证据和 GitHub 提交方式。
 
@@ -9,9 +46,9 @@
 | [三 · 中文医疗语料问答](reports/experiment-03.md) | 中文问题生成了什么查询，答案出自哪条语料？ |
 | [四 · 临床试验登记检索](reports/experiment-04.md) | 哪项试验在指定年份实际主要完成，登记了什么干预？ |
 
-## 运行实验三、四与交互页面
+## 单独复现实验三、四的评测批次
 
-以下为 Windows PowerShell 命令。使用 Python 3.12，从仓库根目录执行。若已有实验二的 `.venv`，直接安装下面的依赖即可。Python 解释器也可用已安装的 3.12 可执行文件路径指定。
+下列命令用于重新生成实验三、四的评测文件。首次运行平台请使用上述启动脚本。若已运行平台，可在第二个终端中仅执行三个实验脚本。
 
 ```powershell
 py -3.12 -m venv .venv
@@ -21,7 +58,6 @@ docker compose --profile qa up -d --wait
 .\.venv\Scripts\python.exe experiments/03-dialogue/extraction.py
 .\.venv\Scripts\python.exe experiments/03-dialogue/run.py
 .\.venv\Scripts\python.exe experiments/04-trials/run.py
-.\.venv\Scripts\python.exe experiments/serve.py
 ```
 
 先启动 Docker Desktop 的 Linux 引擎。首次运行会下载已固定的 CPU 推理程序、约 1.1 GB 的 Qwen 权重和作者的 CSV 样例；模型及语料保存在本机。TuGraph 密码可按程序提示输入，或在当前终端设置 `TUGRAPH_PASSWORD`。Neo4j 通过本机 7475 端口提供 HTTP 接口，密码可在首次创建数据卷前通过 `LAB_NEO4J_PASSWORD` 设置。实验四默认使用提交的 24 条登记快照，刷新快照的脚本会改变数据版本。

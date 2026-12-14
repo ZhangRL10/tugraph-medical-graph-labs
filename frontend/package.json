@@ -1,0 +1,22 @@
+{
+  "name": "medical-graph-labs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vue-tsc --noEmit && vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@antv/g6": "5.0.49",
+    "echarts": "5.6.0",
+    "element-plus": "2.11.5",
+    "lucide-vue-next": "0.545.0",
+    "vue": "3.5.22"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.1",
+    "typescript": "5.9.3",
+    "vite": "7.1.12",
+    "vue-tsc": "3.1.1"
+  }
+}

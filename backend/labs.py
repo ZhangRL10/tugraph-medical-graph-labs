@@ -31,6 +31,8 @@ dialogue = load("03-dialogue")
 trials = load("04-trials")
 from prepare_sider import fetch_inputs
 from sider_graph import connect, import_verified
+import auto_graph
+import auto_qa
 
 GRAPHS = {1: sample.GRAPH, 2: analysis.GRAPH, 3: dialogue.GRAPH, 4: "registry_lab04"}
 write_lock = Lock()
@@ -47,10 +49,15 @@ def registry():
 
 
 def ask(req):
+    if req.lab == 3 and req.dataset == "auto":
+        if req.backend != "tugraph":
+            raise HTTPException(400, "自动语料图位于 TuGraph，双库比较请切换到参考图。")
+        return auto_qa.answer(TuGraph(auto_graph.GRAPH), req.question, req.mode)
     db = Neo4j() if req.backend == "neo4j" else TuGraph(GRAPHS[req.lab])
     if req.lab == 4:
         return trials.agent(db, *registry(), req.question)
     out = dialogue.ask(db, req.question, req.mode)
+    out["dataset"] = "reference"
     corpus = dialogue.records()
     out["sources"] = {
         v: corpus[v]["text"]
@@ -59,6 +66,32 @@ def ask(req):
         if isinstance(v, str) and v in corpus
     }
     return out
+
+
+def dialogue_overview():
+    quality = read_json(auto_graph.QUALITY)
+    report = read_json(dialogue.HERE / "auto_results.json")
+    if report["protocol"]["graph_sha256"] != quality["graph_sha256"]:
+        raise HTTPException(409, "评测图版本不一致，请重新评测")
+    paired = dialogue.HERE / "robustness.json"
+    control = read_json(paired) if paired.exists() else {}
+    summary = control.get("summary", {})
+    consistent = control.get("protocol") == report["protocol"] and all(
+        summary.get(mode, {}).get("original_48") == report["summary"]["correct"].get(mode)
+        for mode in ("planned", "guided")
+    )
+    return {
+        "samples": [
+            "癫痫相关标题出现了哪些检查？",
+            "高血压问答共提到几种不同症状？",
+            "先找提及脸红的疾病，再查这些病名相关的检查。",
+            "高血压应该挂什么科？",
+        ],
+        "graph": quality["graph"],
+        "quality": quality["quality"],
+        "evaluation": report["summary"],
+        "robustness": summary if consistent else None,
+    }
 
 
 def import_lab(lab):
@@ -75,15 +108,13 @@ def import_lab(lab):
         if lab == 3:
             dialogue.demo()
             corpus = dialogue.records()
-            return {
-                "counts": {
-                    name: dialogue.build(db, corpus)
-                    for name, db in [
-                        ("TuGraph", TuGraph(dialogue.GRAPH)),
-                        ("Neo4j", Neo4j()),
-                    ]
-                }
-            }
+            automatic, _ = auto_graph.extract()
+            tables, _ = auto_graph.build(TuGraph(auto_graph.GRAPH), automatic)
+            return {"counts": {
+                "TuGraph 自动图": auto_graph.count_graph(tables),
+                "TuGraph 参考图": dialogue.build(TuGraph(dialogue.GRAPH), corpus),
+                "Neo4j 参考图": dialogue.build(Neo4j(), corpus),
+            }}
         studies = list(registry()[1].values())
         return {
             "counts": {

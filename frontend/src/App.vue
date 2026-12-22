@@ -25,6 +25,8 @@ import GraphView from './GraphView.vue'
 import Lab from './Lab.vue'
 import Result from './Result.vue'
 import Bars from './Bars.vue'
+import DialogueMetrics from './DialogueMetrics.vue'
+import { dialogueMethodName, referenceMethods, useDialogueOverview } from './dialogue'
 import { api, format, when, warn, labs, names, statuses, type Row, type Pair } from './api'
 
 const icons = [
@@ -47,6 +49,7 @@ const tab = ref(route()),
   menu = ref(false),
   me = ref<{ name?: string }>({})
 const counts = ref<Record<number, { nodes: number; edges: number }>>({})
+const { overview: autoGraph, error: autoError, reload: loadAutoGraph } = useDialogueOverview()
 const pairs = ref<Pair[]>([]),
   recent = ref<Row[]>([]),
   total = ref(0),
@@ -70,9 +73,9 @@ const stats = computed<[string, number][]>(() => {
   if (evaluation.value === 2)
     return data.node2vec.nearest.map((x: any) => [x.name, +x.cosine.toFixed(4)])
   if (evaluation.value === 3)
-    return Object.entries(data.runs).map(([k, v]: [string, any]) => [
-      k,
-      v.filter((r: any) => r.correct).length,
+    return referenceMethods.map(([key, label]) => [
+      label,
+      data.runs[key].filter((r: { correct: boolean }) => r.correct).length,
     ])
   return Object.entries(data.backends).map(([k, v]: [string, any]) => [
     k,
@@ -144,6 +147,7 @@ async function evaluate(n: number) {
 async function reload() {
   const active = tab.value
   error.value = ''
+  if ([3, 6, 7].includes(active)) void loadAutoGraph()
   try {
     if ([0, 6].includes(active)) {
       counts.value = await api('overview')
@@ -235,7 +239,8 @@ onMounted(async () => {
         <div class="cards">
           <button v-for="n in 4" :key="n" @click="go(n)" class="metric" :class="'c' + n">
             <div>
-              <span class="icon"><component :is="icons[n]" /></span>{{ names[n] }}<ArrowUpRight />
+              <span class="icon"><component :is="icons[n]" /></span>
+              {{ n === 3 ? '问答参考图' : names[n] }}<ArrowUpRight />
             </div>
             <strong>{{ counts[n] ? format(counts[n].nodes) : '—' }}</strong> 节点
             <span class="edges">{{ counts[n] ? format(counts[n].edges) + ' 条关系' : '待连接' }}</span>
@@ -263,7 +268,8 @@ onMounted(async () => {
           </section>
         </div>
       </template>
-      <Lab v-if="tab > 0 && tab < 5" :key="tab" :lab="tab" />
+      <Lab v-if="tab > 0 && tab < 5" :key="tab" :lab="tab" :overview="autoGraph"
+        :overview-error="autoError" @retry="loadAutoGraph" />
       <section v-if="tab === 5 || tab === 0">
         <div v-if="tab === 0" class="sectionhead">
           <h2>最近查询</h2>
@@ -292,7 +298,12 @@ onMounted(async () => {
             <tbody>
               <tr v-for="r in recent" :key="r.id" @click="show(r.id)">
                 <td>{{ r.question }}</td>
-                <td>{{ labs[r.lab] }}</td>
+                <td>
+                  {{ labs[r.lab] }}
+                  <small v-if="r.lab === 3 && dialogueMethodName(r.mode)">
+                    · {{ dialogueMethodName(r.mode) }}
+                  </small>
+                </td>
                 <td>
                   {{ r.backend === 'tugraph' ? 'TuGraph' : r.backend === 'neo4j' ? 'Neo4j' : r.backend }}
                 </td>
@@ -320,11 +331,16 @@ onMounted(async () => {
       </section>
       <section v-if="tab === 6">
         <h2>实验数据源</h2>
-        <p>按固定来源补齐缺失数据，导入后回查图中的节点及关系。实验三、四同时核对两套数据库。</p>
+        <p>导入后回查图中的节点及关系。实验三同时构建 TuGraph 自动语料图和双库参考图，实验四核对两套数据库。</p>
         <div class="dataset" v-for="n in 4" :key="n">
           <Boxes /><span
             ><b>{{ names[n] }}</b>
-            <small>{{
+            <small v-if="n === 3 && autoGraph">
+              自动图 · TuGraph 建图批次 · {{ format(autoGraph.graph.nodes) }} 节点 ·
+              {{ format(autoGraph.graph.edges) }} 条关系
+            </small>
+            <small v-if="n === 3 && autoError">自动图概览暂不可用</small>
+            <small>{{ n === 3 ? '参考图 · ' : '' }}{{
               counts[n]
                 ? format(counts[n].nodes) + ' 节点 · ' + format(counts[n].edges) + ' 条关系'
                 : '请先启动数据库或导入数据'
@@ -340,36 +356,51 @@ onMounted(async () => {
           <el-button :loading="busy === 5" :disabled="!!busy" @click="load(5)">训练向量</el-button>
         </div>
       </section>
-      <section v-if="tab === 7">
-        <div class="tabs">
+      <template v-if="tab === 7">
+        <div class="tabs assessment-tabs">
           <button v-for="n in 4" :key="n" :class="{ on: evaluation === n }" @click="evaluate(n)">
             {{ labs[n] }}
           </button>
         </div>
-        <div class="sectionhead">
-          <h2>
-            {{
-              [
-                '',
-                '样本反应种类数',
-                '布洛芬近邻相似度',
-                '问答完全正确题数 / 7',
-                '登记号完全匹配题数 / 7',
-              ][evaluation]
-            }}
-          </h2>
-          <a :href="reportLink(evaluation)" target="_blank">阅读报告 ↗</a>
-        </div>
-        <p>以下为实验报告对应的归档批次。</p>
-        <Bars v-if="report" :items="stats" />
-        <div class="examples">
-          <a :href="'/api/evaluation/' + evaluation" target="_blank">原始评测记录 ↗</a>
-          <template v-if="evaluation === 3"
-            ><a href="/evidence" target="_blank">语料建图 ↗</a
-            ><a href="/evaluation" target="_blank">抽取与查询评测 ↗</a></template
-          >
-        </div>
-      </section>
+        <template v-if="evaluation === 3">
+          <DialogueMetrics v-if="autoGraph" :overview="autoGraph" />
+          <p v-else-if="autoError" class="error">
+            自动图概览暂不可用。{{ autoError }}
+            <button @click="loadAutoGraph">重新加载</button>
+          </p>
+          <p v-else>正在读取自动图评测…</p>
+        </template>
+        <section id="archived-evaluation">
+          <div class="sectionhead">
+            <h2>
+              {{
+                [
+                  '',
+                  '样本反应种类数',
+                  '布洛芬近邻相似度',
+                  '参考图 · 问答完全正确题数 / ' + (report?.runs?.planned?.length ?? '—'),
+                  '登记号完全匹配题数 / 7',
+                ][evaluation]
+              }}
+            </h2>
+            <a :href="reportLink(evaluation)" target="_blank">阅读报告 ↗</a>
+          </div>
+          <p v-if="evaluation === 3">
+            原实验使用 11 条人工标注片段构建参考图。下图展示该批次的 TuGraph 查询评测。
+          </p>
+          <p v-else>以下为实验报告对应的归档批次。</p>
+          <Bars v-if="report" :items="stats" />
+          <div class="examples">
+            <a :href="'/api/evaluation/' + evaluation" target="_blank">
+              {{ evaluation === 3 ? '参考图评测记录' : '原始评测记录' }} ↗
+            </a>
+            <template v-if="evaluation === 3">
+              <a href="/evidence" target="_blank">语料建图 ↗</a>
+              <a href="/evaluation" target="_blank">抽取与查询评测 ↗</a>
+            </template>
+          </div>
+        </section>
+      </template>
     </div>
   </main>
   <el-drawer v-model="dialog" title="查询详情" size="min(640px, 100%)">
@@ -377,7 +408,9 @@ onMounted(async () => {
       <h2>{{ detail.question }}</h2>
       <p>#{{ detail.id }} · {{ when(detail.created) }} · {{ statuses[detail.status] }}</p>
       <p>
-        {{ labs[detail.lab] }} · {{ detail.backend }} · {{ detail.mode }} · {{ detail.ms }} ms ·
+        {{ labs[detail.lab] }} · {{ detail.backend }} ·
+        {{ detail.lab === 3 ? dialogueMethodName(detail.mode) || detail.mode : detail.mode }} ·
+        {{ detail.ms }} ms ·
         {{ detail.tokens }} tokens
       </p>
       <p v-if="detail.result?.model">{{ detail.result.model }}</p>

@@ -1,0 +1,22 @@
+{
+  "passed": [
+    "quality",
+    "benchmark",
+    "paraphrases",
+    "auto_graph",
+    "sources",
+    "model",
+    "guided",
+    "dataset_constraints",
+    "aggregate",
+    "multi_hop",
+    "both_hops",
+    "rule",
+    "abstain",
+    "history",
+    "isolation",
+    "reference_tugraph",
+    "reference_neo4j"
+  ],
+  "count": 17
+}

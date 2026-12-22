@@ -2,6 +2,8 @@
 
 在同一工作台中探索 SIDER 关联图、运行图算法、查询中文问答语料和临床试验登记。平台将运行结果和来源随查询保存，便于对照不同方法和数据库的输出。
 
+**课程提交范围**　实验一至三的代码与报告在本仓库。实验四最终选题为[基于 TuGraph 的城市轨道交通智能出行与路径规划系统](https://github.com/ZhangRL10/MetroGraph)，由独立项目提供前后端。下文和工作台中保留的临床试验检索是早期演示。
+
 ![工作台显示四个实验子图的实时规模、药品关联与最近查询](reports/images/platform-overview.png)
 
 ## 在 Windows 上启动
@@ -18,7 +20,7 @@
 |---|---|
 | [图谱管理](http://127.0.0.1:8094/?lab=1) | 选择药品查看关联子图与完整反应列表。在个人练习图新建药品、反应和关联，可编辑属性，删除节点前先解除关联。 |
 | [图算法分析](http://127.0.0.1:8094/?lab=2) | 在 TuGraph 上执行 PageRank，或选择任意已训练药品计算 Node2Vec 近邻、交集与 Jaccard 系数。 |
-| [医疗语料问答](http://127.0.0.1:8094/?lab=3) | 在四种查询方法和两套数据库之间切换，核对返回原句、编号和 Cypher。 |
+| [医疗语料问答](http://127.0.0.1:8094/?lab=3) | 自动语料图在 TuGraph 上运行五种查询方法，可查看两跳证据。切换至 11 条标注的参考图后，可比较 TuGraph 和 Neo4j。 |
 | [临床试验检索](http://127.0.0.1:8094/?lab=4) | 限定实际主要完成年份，查阅登记编号、干预、来源字段及执行过程。 |
 | [查询历史](http://127.0.0.1:8094/?lab=5) | 按关键词、实验筛选并分页，点击详情读取当时的结果、语句、状态、耗时和模型用量。 |
 | [实验评测](http://127.0.0.1:8094/?lab=7) | 对照四份报告对应的归档评测和图表。重新查询的结果从查询历史查看。 |
@@ -46,9 +48,35 @@ Vue 3、TypeScript 与 Element Plus 构成[前端](frontend/src)，G6 绘制可�
 | [三 · 中文医疗语料问答](reports/experiment-03.md) | 中文问题生成了什么查询，答案出自哪条语料？ |
 | [四 · 临床试验登记检索](reports/experiment-04.md) | 哪项试验在指定年份实际主要完成，登记了什么干预？ |
 
-## 单独复现实验三、四的评测批次
+## 实验三 · 自动构图与 Text2Cypher
 
-下列命令用于重新生成实验三、四的评测文件。首次运行平台请使用上述启动脚本。若已运行平台，可在第二个终端中仅执行三个实验脚本。
+[实验报告](reports/experiment-03.md) · [代码与逐题结果](experiments/03-dialogue) · [本机问答](http://127.0.0.1:8094/?lab=3) · [本机评测](http://127.0.0.1:8094/?lab=7)
+
+更新旧版时，先停止原网页服务，运行 `.\start-platform.ps1 -Setup` 重建前端并启动服务。在“数据集管理”中对实验三执行一次“导入并校验”，系统会补齐自动图并核对双库参考图。已有相符数据不会重复写入。新图的 210 条标题来自 7,644 条原始记录。123 个节点和 228 条关系仅表示提问中出现的术语关联。
+
+例如，在自动图中选择“意图与模板”，输入“先找提及脸红的疾病，再查这些病名相关的检查。”可核对 A0015、A1212 和 A1549 三条来源。页面发往 `POST /api/ask` 的请求使用 `lab=3`、`dataset=auto`、`backend=tugraph`。旧客户端省略 `dataset` 时仍查询参考图。页面的图规模、质量及评测来自已核验的归档批次，交互查询和历史回读由本机服务执行。
+
+**复现实验三自动图**　在已启动平台的另一终端中执行以下命令。首次运行需取得课件指定的 CSV 样例。重新运行会刷新相应评测文件，最后一步会写入新的访客测试记录。
+
+```powershell
+.\.venv\Scripts\python.exe experiments/03-dialogue/auto_graph.py
+.\.venv\Scripts\python.exe experiments/03-dialogue/audit_model.py
+.\.venv\Scripts\python.exe experiments/03-dialogue/benchmark.py
+.\.venv\Scripts\python.exe experiments/03-dialogue/robustness.py
+.\.venv\Scripts\python.exe experiments/03-dialogue/verify_service.py
+```
+
+**复核已提交结果**　已有同版 CSV 时，以下命令不需要运行模型或连接数据库。原题 48 道，另选其中 21 道改写，按原题编号配对比较。[六项质量指标](experiments/03-dialogue/auto_quality.json) · [无模型与改写对照](experiments/03-dialogue/robustness.json)
+
+```powershell
+.\.venv\Scripts\python.exe experiments/03-dialogue/benchmark.py --rescore
+.\.venv\Scripts\python.exe experiments/03-dialogue/robustness.py --rescore
+.\.venv\Scripts\python.exe -m unittest discover -s experiments/03-dialogue -v
+```
+
+## 单独复现实验三参考图与临床试验演示
+
+下列命令用于重新生成参考图与临床试验演示的评测文件。首次运行平台请使用上述启动脚本。若已运行平台，可在第二个终端中仅执行最后三个实验脚本。
 
 ```powershell
 py -3.12 -m venv .venv

@@ -42,11 +42,27 @@ def main():
     check("quality", view["graph"]["records"] == 210 and len(view["quality"]) == 7)
     check("benchmark", view["evaluation"]["total"] == 48)
     check("paraphrases", set(view["robustness"]) == {"guided", "planned", "cues_only"})
+    check("paired_comparison", view["generalization"]["challenge"] == 48 and
+          set(view["generalization"]["methods"]) == {"planned", "semantic", "adaptive", "cues_only"})
     query = "癫痫相关标题出现了哪些检查？"
     exam = ask(query)
     check("auto_graph", sorted(exam["rows"]) == [["基因检测", "A0323"], ["脑电图", "A0322"]])
     check("sources", set(exam["sources"]) == {"A0322", "A0323"})
     check("model", exam["usage"]["total_tokens"] > 0)
+    direct_rule = ask(query, "adaptive")
+    check("adaptive_rule", direct_rule["route"] == "rule" and not direct_rule["usage"]
+          and "model" not in direct_rule and sorted(direct_rule["rows"]) == sorted(exam["rows"]))
+    indirect = ask("光看题目，问消化不良的人还说过自己有什么不舒服的地方？", "adaptive")
+    check("adaptive_model", indirect["route"] == "model" and indirect["decision"] == "列举症状"
+          and len(indirect["rows"]) == 5 and indirect["usage"]["total_tokens"] > 0)
+    stored = request(f"history/{indirect['record_id']}")["result"]
+    check("adaptive_history", all(stored[k] == indirect[k] for k in ("route", "decision", "rows", "sources", "usage")))
+    choice = ask(query, "semantic")
+    check("semantic", choice["decision"] == "列举检查" and sorted(choice["rows"]) == sorted(exam["rows"]))
+    for text in ("感冒了想吃点药，一次吃多少才合适？", "人怎么就会得胃炎呢，通常是什么引起的？"):
+        refusal = ask(text, "adaptive")
+        check("scope_" + ("cause" if "胃炎" in text else "dose"),
+              refusal["status"] == "abstain" and not refusal["rows"] and "model" not in refusal)
     guided = ask("请列出高血压标题涉及的检查。", "guided")
     check("guided", sorted(guided["rows"]) == [["心电图", "A1549"], ["血压测定", "A1212"]])
     request("ask", dict(lab=3, dataset="reference", mode="guided", question=query), expect=422)

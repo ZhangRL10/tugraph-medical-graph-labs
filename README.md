@@ -20,7 +20,7 @@
 |---|---|
 | [图谱管理](http://127.0.0.1:8094/?lab=1) | 选择药品查看关联子图与完整反应列表。在个人练习图新建药品、反应和关联，可编辑属性，删除节点前先解除关联。 |
 | [图算法分析](http://127.0.0.1:8094/?lab=2) | 在 TuGraph 上执行 PageRank，或选择任意已训练药品计算 Node2Vec 近邻、交集与 Jaccard 系数。 |
-| [医疗语料问答](http://127.0.0.1:8094/?lab=3) | 自动语料图在 TuGraph 上运行五种查询方法，可查看两跳证据。切换至 11 条标注的参考图后，可比较 TuGraph 和 Neo4j。 |
+| [医疗语料问答](http://127.0.0.1:8094/?lab=3) | 自动语料图在 TuGraph 上运行七种查询方法，可查看两跳证据。切换至 11 条标注的参考图后，可比较 TuGraph 和 Neo4j。 |
 | [临床试验检索](http://127.0.0.1:8094/?lab=4) | 限定实际主要完成年份，查阅登记编号、干预、来源字段及执行过程。 |
 | [查询历史](http://127.0.0.1:8094/?lab=5) | 按关键词、实验筛选并分页，点击详情读取当时的结果、语句、状态、耗时和模型用量。 |
 | [实验评测](http://127.0.0.1:8094/?lab=7) | 对照四份报告对应的归档评测和图表。重新查询的结果从查询历史查看。 |
@@ -56,6 +56,8 @@ Vue 3、TypeScript 与 Element Plus 构成[前端](frontend/src)，G6 绘制可�
 
 例如，在自动图中选择“意图与模板”，输入“先找提及脸红的疾病，再查这些病名相关的检查。”可核对 A0015、A1212 和 A1549 三条来源。页面发往 `POST /api/ask` 的请求使用 `lab=3`、`dataset=auto`、`backend=tugraph`。旧客户端省略 `dataset` 时仍查询参考图。页面的图规模、质量及评测来自已核验的归档批次，交互查询和历史回读由本机服务执行。
 
+**观察模型的实际贡献**　在自动图中选择“按需调用模型”。先查询“癫痫相关标题出现了哪些检查？”，可看到规则匹配且未调用模型。再点选“光看题目，问消化不良的人还说过自己有什么不舒服的地方？”，可看到模型选择“列举症状”，随后由 TuGraph 返回证据。原“意图与模板”仍为默认项，便于对照。[同题不同问法](experiments/03-dialogue/generalization.json) · [模型自行生成语句的离线对照](experiments/03-dialogue/generation_probe.json)
+
 **复现实验三自动图**　在已启动平台的另一终端中执行以下命令。首次运行需取得课件指定的 CSV 样例。重新运行会刷新相应评测文件，最后一步会写入新的访客测试记录。
 
 ```powershell
@@ -63,14 +65,18 @@ Vue 3、TypeScript 与 Element Plus 构成[前端](frontend/src)，G6 绘制可�
 .\.venv\Scripts\python.exe experiments/03-dialogue/audit_model.py
 .\.venv\Scripts\python.exe experiments/03-dialogue/benchmark.py
 .\.venv\Scripts\python.exe experiments/03-dialogue/robustness.py
+.\.venv\Scripts\python.exe experiments/03-dialogue/generalization.py
+.\.venv\Scripts\python.exe experiments/03-dialogue/generation_probe.py
 .\.venv\Scripts\python.exe experiments/03-dialogue/verify_service.py
 ```
 
-**复核已提交结果**　已有同版 CSV 时，以下命令不需要运行模型或连接数据库。原题 48 道，另选其中 21 道改写，按原题编号配对比较。[六项质量指标](experiments/03-dialogue/auto_quality.json) · [无模型与改写对照](experiments/03-dialogue/robustness.json)
+**复核已提交结果**　已有同版 CSV 时，以下命令不需要运行模型或连接数据库。原题 48 道，另有 21 道常规改写和 48 道挑战改写，均按原题编号配对比较。[六项质量指标](experiments/03-dialogue/auto_quality.json) · [无模型与改写对照](experiments/03-dialogue/robustness.json)
 
 ```powershell
 .\.venv\Scripts\python.exe experiments/03-dialogue/benchmark.py --rescore
 .\.venv\Scripts\python.exe experiments/03-dialogue/robustness.py --rescore
+.\.venv\Scripts\python.exe experiments/03-dialogue/generalization.py --rescore
+.\.venv\Scripts\python.exe experiments/03-dialogue/generation_probe.py --rescore
 .\.venv\Scripts\python.exe -m unittest discover -s experiments/03-dialogue -v
 ```
 

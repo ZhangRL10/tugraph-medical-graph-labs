@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import re
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -33,9 +34,16 @@ from prepare_sider import fetch_inputs
 from sider_graph import connect, import_verified
 import auto_graph
 import auto_qa
+from adaptive import adaptive_answer
 
 GRAPHS = {1: sample.GRAPH, 2: analysis.GRAPH, 3: dialogue.GRAPH, 4: "registry_lab04"}
 write_lock = Lock()
+# Additional interactive scope guard. Keep the frozen offline comparison intact.
+OUTSIDE_TITLE_SEARCH = re.compile(
+    r"(?:吃|服|用|注射)(?:药|用)?(?:多少(?!种|类)|几(?:片|次|毫克|粒))"
+    r"|(?:什么|哪些|为何|为什么|怎么).{0,12}(?:引起|导致|诱发|会得)"
+    r"|(?:引起|导致|诱发)的|每.{0,6}万人|新增多少例|花费|费用|预算|准备多少钱"
+)
 
 
 def read_json(path):
@@ -52,7 +60,13 @@ def ask(req):
     if req.lab == 3 and req.dataset == "auto":
         if req.backend != "tugraph":
             raise HTTPException(400, "自动语料图位于 TuGraph，双库比较请切换到参考图。")
-        return auto_qa.answer(TuGraph(auto_graph.GRAPH), req.question, req.mode)
+        if OUTSIDE_TITLE_SEARCH.search(req.question):
+            return dict(dataset="auto", status="abstain", query="NO_EVIDENCE", route="blocked",
+                        rows=[], sources={}, reason="这里只能检索问答标题中的共同提及，无法判断病因、剂量、发生率或费用。")
+        db = TuGraph(auto_graph.GRAPH)
+        if req.mode == "adaptive":
+            return adaptive_answer(db, req.question)
+        return auto_qa.answer(db, req.question, req.mode)
     db = Neo4j() if req.backend == "neo4j" else TuGraph(GRAPHS[req.lab])
     if req.lab == 4:
         return trials.agent(db, *registry(), req.question)
@@ -73,6 +87,8 @@ def dialogue_overview():
     report = read_json(dialogue.HERE / "auto_results.json")
     if report["protocol"]["graph_sha256"] != quality["graph_sha256"]:
         raise HTTPException(409, "评测图版本不一致，请重新评测")
+    experiment = dialogue.HERE / "generalization.json"
+    comparison = read_json(experiment) if experiment.exists() else {}
     paired = dialogue.HERE / "robustness.json"
     control = read_json(paired) if paired.exists() else {}
     summary = control.get("summary", {})
@@ -86,11 +102,14 @@ def dialogue_overview():
             "高血压问答共提到几种不同症状？",
             "先找提及脸红的疾病，再查这些病名相关的检查。",
             "高血压应该挂什么科？",
+            "光看题目，问消化不良的人还说过自己有什么不舒服的地方？",
         ],
         "graph": quality["graph"],
         "quality": quality["quality"],
         "evaluation": report["summary"],
         "robustness": summary if consistent else None,
+        "generalization": (comparison["summary"]
+                           if comparison.get("baseline") == report["protocol"] else None),
     }
 
 

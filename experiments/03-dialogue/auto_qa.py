@@ -5,6 +5,7 @@ import re
 from auto_graph import GRAPH, KINDS, TARGET, TuGraph
 from auto_corpus import LEXICON, normalize
 from qa_common import chat, literal, readonly, clean_query
+from semantic import select
 
 MODES = ("keyword", "plain", "schema", "guided", "planned")
 LABELS = {*KINDS, *TARGET, "name", "qa_id", "total", "source", "answer"}
@@ -91,10 +92,15 @@ def plan(question, mode):
         intent = next((k for word, k in (("症状", "symptoms"), ("检查", "exams"), ("药品", "drugs"))
                        if word in question and kind == "Disease"), "unsupported")
         return (template(name, intent) if intent in RELATIONS else "NO_EVIDENCE"), {}, {}
-    if mode not in ("planned", "cues_only"):
+    if mode not in ("planned", "cues_only", "semantic"):
         raise ValueError("Unknown QA mode")
     if UNSUPPORTED.search(question):
         return "NO_EVIDENCE", {}, {"reason": "仅支持语料关系查询，不提供诊疗推断"}
+    if mode == "semantic":
+        intent, count, meta, usage = select(question, name, kind)
+        if intent == "unsupported":
+            return "NO_EVIDENCE", usage, dict(**meta, reason="模型未找到可支持此问题的图查询。")
+        return template(name, intent, count), usage, meta
     # Both ablation arms use the same entity, wording, and output constraints.
     if kind == "Symptom":
         hint = "via" if re.search("检查|检验|指标|检测|化验", question) else (

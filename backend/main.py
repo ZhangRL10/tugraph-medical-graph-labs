@@ -93,13 +93,13 @@ class Question(BaseModel):
     lab: Literal[3, 4] = 3
     dataset: Literal["reference", "auto"] = "reference"
     backend: Literal["tugraph", "neo4j"] = "tugraph"
-    mode: Literal["planned", "schema", "guided", "plain", "keyword"] = "planned"
+    mode: Literal["planned", "schema", "guided", "plain", "keyword", "semantic", "adaptive"] = "planned"
 
 
 @app.post("/api/ask")
 def answer(req: Question, user=Depends(identity)):
-    if req.mode == "guided" and (req.lab != 3 or req.dataset != "auto"):
-        raise HTTPException(422, "示例引导仅用于实验三自动语料图")
+    if req.mode in ("guided", "semantic", "adaptive") and (req.lab != 3 or req.dataset != "auto"):
+        raise HTTPException(422, "该模式仅用于实验三自动语料图")
     return record(
         user,
         req.lab,

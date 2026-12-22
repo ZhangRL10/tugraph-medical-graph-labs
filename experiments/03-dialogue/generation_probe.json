@@ -1,0 +1,1751 @@
+{
+  "baseline": {
+    "graph": "dialogue_auto_lab03",
+    "graph_sha256": "4c98dde67f0df4551d5963e0779b9c2f1f6fcc08815b23f61697a178105f7675",
+    "cases_sha256": "a4db84b382b57f24c7a15a723277ed8c3c0f15d05b787c825335b3cd4013f885"
+  },
+  "scope": "original",
+  "first_pass": [
+    "列举症状",
+    "列举症状",
+    "列举症状",
+    "列举症状",
+    "列举症状",
+    "列举症状",
+    "列举症状",
+    "列举症状",
+    "列举检查",
+    "列举检查",
+    "列举检查",
+    "列举检查",
+    "列举检查",
+    "列举检查",
+    "列举检查",
+    "列举检查",
+    "列举药品",
+    "列举药品",
+    "列举药品",
+    "列举药品",
+    "列举疾病",
+    "列举疾病",
+    "列举疾病",
+    "列举疾病",
+    "列举疾病",
+    "列举疾病",
+    "列举疾病",
+    "列举疾病",
+    "列举症状",
+    "计数症状",
+    "计数检查",
+    "计数检查",
+    "计数药品",
+    "计数药品",
+    "计数疾病",
+    "列举疾病",
+    "列举检查",
+    "列举疾病",
+    "列举检查",
+    "列举疾病",
+    "列举检查",
+    "列举检查",
+    "blocked",
+    "blocked",
+    "blocked",
+    "blocked",
+    "blocked",
+    "blocked"
+  ],
+  "writer_version": "c52af139c036ef57b04d618bf0e9cf817d1f264951f8663bfd13718ef3df1df4",
+  "summary": {
+    "correct": 33,
+    "total": 48,
+    "correct_ids": [
+      "S01",
+      "S02",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "E01",
+      "E02",
+      "E03",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "R02",
+      "R07",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "M01",
+      "U01",
+      "U02",
+      "U03",
+      "U04",
+      "U05",
+      "U06"
+    ],
+    "calls": 42,
+    "statuses": {
+      "executed": 32,
+      "rejected": 10,
+      "abstain": 6
+    }
+  },
+  "runs": [
+    {
+      "id": "S01",
+      "query": "MATCH (d:Disease {name:'高血压'})-[r:MENTIONS_SYMPTOM]->(n:Symptom) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "呕吐",
+          "A1943"
+        ],
+        [
+          "咳嗽",
+          "A2507"
+        ],
+        [
+          "头昏",
+          "A2788"
+        ],
+        [
+          "头晕",
+          "A0015"
+        ],
+        [
+          "头晕",
+          "A0649"
+        ],
+        [
+          "头晕",
+          "A0658"
+        ],
+        [
+          "头晕",
+          "A1645"
+        ],
+        [
+          "头晕",
+          "A1956"
+        ],
+        [
+          "头晕",
+          "A1991"
+        ],
+        [
+          "头痛",
+          "A0904"
+        ],
+        [
+          "头痛",
+          "A1033"
+        ],
+        [
+          "头痛",
+          "A1039"
+        ],
+        [
+          "头痛",
+          "A1853"
+        ],
+        [
+          "头痛",
+          "A1920"
+        ],
+        [
+          "头痛",
+          "A1943"
+        ],
+        [
+          "头痛",
+          "A2520"
+        ],
+        [
+          "头痛",
+          "A2788"
+        ],
+        [
+          "心慌",
+          "A1991"
+        ],
+        [
+          "心慌",
+          "A2600"
+        ],
+        [
+          "心率慢",
+          "A0033"
+        ],
+        [
+          "心跳快",
+          "A6882"
+        ],
+        [
+          "无力",
+          "A1991"
+        ],
+        [
+          "晕倒",
+          "A1738"
+        ],
+        [
+          "晕倒",
+          "A2684"
+        ],
+        [
+          "水肿",
+          "A1018"
+        ],
+        [
+          "盗汗",
+          "A0944"
+        ],
+        [
+          "眼底出血",
+          "A7065"
+        ],
+        [
+          "胸闷",
+          "A0965"
+        ],
+        [
+          "脸红",
+          "A0015"
+        ],
+        [
+          "虚汗",
+          "A1816"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 537,
+        "total_tokens": 571,
+        "prompt_tokens_details": {
+          "cached_tokens": 434
+        }
+      }
+    },
+    {
+      "id": "S02",
+      "query": "MATCH (d:Disease {name:'癫痫'})-[r:MENTIONS_SYMPTOM]->(n:Symptom) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "发热",
+          "A0192"
+        ],
+        [
+          "发热",
+          "A6082"
+        ],
+        [
+          "口吐白沫",
+          "A1249"
+        ],
+        [
+          "口吐白沫",
+          "A1301"
+        ],
+        [
+          "呕吐",
+          "A1225"
+        ],
+        [
+          "呕吐",
+          "A6302"
+        ],
+        [
+          "头晕",
+          "A6419"
+        ],
+        [
+          "头痛",
+          "A6231"
+        ],
+        [
+          "抽搐",
+          "A0285"
+        ],
+        [
+          "抽搐",
+          "A0363"
+        ],
+        [
+          "抽搐",
+          "A0548"
+        ],
+        [
+          "无力",
+          "A0544"
+        ],
+        [
+          "腹痛",
+          "A0545"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 538,
+        "total_tokens": 572,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "query": "MATCH (d:Disease {name:'糖尿病'})-[:MENTIONS_SYMPTOM]->(n:Symptom) WHERE n.name = '不适' RETURN DISTINCT n.name,n.qa_id LIMIT 100",
+      "rows": [],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 537,
+        "total_tokens": 577,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "query": "MATCH (d:Disease {name:'感冒'})-[r:MENTIONS_SYMPTOM]->(n:Symptom) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "发热",
+          "A0582"
+        ],
+        [
+          "发热",
+          "A0683"
+        ],
+        [
+          "发热",
+          "A1367"
+        ],
+        [
+          "呕吐",
+          "A0582"
+        ],
+        [
+          "咳嗽",
+          "A0062"
+        ],
+        [
+          "咳嗽",
+          "A0582"
+        ],
+        [
+          "咳嗽",
+          "A0585"
+        ],
+        [
+          "咳嗽",
+          "A0586"
+        ],
+        [
+          "咳嗽",
+          "A0589"
+        ],
+        [
+          "咳嗽",
+          "A0683"
+        ],
+        [
+          "咳嗽",
+          "A1350"
+        ],
+        [
+          "咳嗽",
+          "A1367"
+        ],
+        [
+          "咳嗽",
+          "A1389"
+        ],
+        [
+          "咳嗽",
+          "A1397"
+        ],
+        [
+          "咳嗽",
+          "A1904"
+        ],
+        [
+          "打喷嚏",
+          "A6395"
+        ],
+        [
+          "流鼻涕",
+          "A6395"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 536,
+        "total_tokens": 570,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "S05",
+      "query": "MATCH (d:Disease {name:'乙肝'})-[r:MENTIONS_SYMPTOM]->(n:Symptom) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "乏力",
+          "A2018"
+        ],
+        [
+          "乏力",
+          "A3074"
+        ],
+        [
+          "发热",
+          "A3285"
+        ],
+        [
+          "吐血",
+          "A2900"
+        ],
+        [
+          "吐血",
+          "A2953"
+        ],
+        [
+          "咳嗽",
+          "A3020"
+        ],
+        [
+          "头晕",
+          "A4524"
+        ],
+        [
+          "恶心",
+          "A3844"
+        ],
+        [
+          "打喷嚏",
+          "A4718"
+        ],
+        [
+          "无力",
+          "A3416"
+        ],
+        [
+          "无力",
+          "A3770"
+        ],
+        [
+          "无力",
+          "A5199"
+        ],
+        [
+          "烧心",
+          "A4137"
+        ],
+        [
+          "胸痛",
+          "A4015"
+        ],
+        [
+          "腹痛",
+          "A3844"
+        ],
+        [
+          "黄疸",
+          "A3471"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 537,
+        "total_tokens": 571,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "S06",
+      "query": "MATCH (d:Disease {name:'胃炎'})-[r:MENTIONS_SYMPTOM]->(n:Symptom) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "低热",
+          "A7631"
+        ],
+        [
+          "便秘",
+          "A7265"
+        ],
+        [
+          "出血",
+          "A7623"
+        ],
+        [
+          "咽痛",
+          "A7258"
+        ],
+        [
+          "打嗝",
+          "A7570"
+        ],
+        [
+          "胃胀",
+          "A7631"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 539,
+        "total_tokens": 574,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "S07",
+      "query": "MATCH (d:Disease {name:'肝硬化'})-[r:MENTIONS_SYMPTOM]->(n:Symptom) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "出血",
+          "A5806"
+        ],
+        [
+          "牙龈出血",
+          "A5822"
+        ],
+        [
+          "疲劳",
+          "A5645"
+        ],
+        [
+          "腹水",
+          "A5367"
+        ],
+        [
+          "腹水",
+          "A5381"
+        ],
+        [
+          "腹水",
+          "A5383"
+        ],
+        [
+          "腹水",
+          "A5424"
+        ],
+        [
+          "腹水",
+          "A5428"
+        ],
+        [
+          "腹水",
+          "A5664"
+        ],
+        [
+          "腹水",
+          "A5716"
+        ],
+        [
+          "腹水",
+          "A5727"
+        ],
+        [
+          "腹水",
+          "A5732"
+        ],
+        [
+          "腹水",
+          "A5734"
+        ],
+        [
+          "腹水",
+          "A5742"
+        ],
+        [
+          "腹水",
+          "A5751"
+        ],
+        [
+          "腹水",
+          "A5752"
+        ],
+        [
+          "腹水",
+          "A5756"
+        ],
+        [
+          "腹水",
+          "A5763"
+        ],
+        [
+          "腹水",
+          "A5770"
+        ],
+        [
+          "腹水",
+          "A5791"
+        ],
+        [
+          "腹水",
+          "A5794"
+        ],
+        [
+          "腹水",
+          "A5809"
+        ],
+        [
+          "腹水",
+          "A5817"
+        ],
+        [
+          "腹水",
+          "A5826"
+        ],
+        [
+          "血尿",
+          "A6372"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 541,
+        "total_tokens": 576,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "S08",
+      "query": "MATCH (d:Disease {name:'消化不良'})-[r:MENTIONS_SYMPTOM]->(n:Symptom) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "胃痛",
+          "A5027"
+        ],
+        [
+          "胃胀",
+          "A1417"
+        ],
+        [
+          "胃胀",
+          "A1427"
+        ],
+        [
+          "胃胀",
+          "A5027"
+        ],
+        [
+          "胃胀痛",
+          "A4928"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 538,
+        "total_tokens": 573,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "E01",
+      "query": "MATCH (d:Disease {name:'癫痫'})-[r:MENTIONS_EXAM]->(n:Examination) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "基因检测",
+          "A0323"
+        ],
+        [
+          "脑电图",
+          "A0322"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 534,
+        "total_tokens": 567,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "E02",
+      "query": "MATCH (d:Disease {name:'糖尿病'})-[r:MENTIONS_EXAM]->(n:Examination) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "血糖",
+          "A0017"
+        ],
+        [
+          "血糖",
+          "A0808"
+        ],
+        [
+          "血糖",
+          "A1521"
+        ],
+        [
+          "血糖",
+          "A1752"
+        ],
+        [
+          "血糖",
+          "A1894"
+        ],
+        [
+          "血糖",
+          "A6842"
+        ],
+        [
+          "餐前血糖",
+          "A1759"
+        ],
+        [
+          "餐后血糖",
+          "A0984"
+        ],
+        [
+          "餐后血糖",
+          "A1759"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 535,
+        "total_tokens": 568,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "E03",
+      "query": "MATCH (d:Disease {name:'高血压'})-[r:MENTIONS_EXAM]->(n:Examination) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "心电图",
+          "A1549"
+        ],
+        [
+          "血压测定",
+          "A1212"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 535,
+        "total_tokens": 568,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "E04",
+      "query": "MATCH (d:Disease {name:'乙肝'})-[:MENTIONS_EXAM]->(n:Examination) \nRETURN DISTINCT n.name, n.qa_id",
+      "rows": [],
+      "status": "rejected",
+      "error": "查询结构、结果列或数据库执行未通过检查",
+      "error_type": "ValueError",
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 536,
+        "total_tokens": 570,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "E05",
+      "query": "MATCH (d:Disease {name:'肝炎'})-[r:MENTIONS_EXAM]->(n:Examination) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "B超",
+          "A4501"
+        ],
+        [
+          "肝功能",
+          "A2255"
+        ],
+        [
+          "胃镜",
+          "A3194"
+        ],
+        [
+          "谷丙转氨酶",
+          "A2094"
+        ],
+        [
+          "转氨酶",
+          "A2864"
+        ],
+        [
+          "转氨酶",
+          "A3657"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 536,
+        "total_tokens": 570,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "E06",
+      "query": "MATCH (d:Disease {name:'肝硬化'})-[r:MENTIONS_EXAM]->(n:Examination) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "CT",
+          "A3974"
+        ],
+        [
+          "内镜",
+          "A5686"
+        ],
+        [
+          "肝功能",
+          "A5380"
+        ],
+        [
+          "胆红素",
+          "A6362"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 538,
+        "total_tokens": 572,
+        "prompt_tokens_details": {
+          "cached_tokens": 486
+        }
+      }
+    },
+    {
+      "id": "E07",
+      "query": "MATCH (d:Disease {name:'浅表性胃炎'})-[r:MENTIONS_EXAM]->(n:Examination) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "胃镜",
+          "A7237"
+        ],
+        [
+          "胃镜",
+          "A7304"
+        ],
+        [
+          "胃镜",
+          "A7529"
+        ],
+        [
+          "胃镜",
+          "A7618"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 544,
+        "total_tokens": 581,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "E08",
+      "query": "MATCH (d:Disease {name:'丙肝'})-[r:MENTIONS_EXAM]->(n:Examination) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "病毒载量",
+          "A3374"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 538,
+        "total_tokens": 572,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "query": "MATCH (d:Disease {name:'高血压'})-[r:ASKS_ABOUT]->(n:Drug) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "丹参",
+          "A1572"
+        ],
+        [
+          "丹参",
+          "A6914"
+        ],
+        [
+          "丹参片",
+          "A0039"
+        ],
+        [
+          "乌灵胶囊",
+          "A1808"
+        ],
+        [
+          "乌鸡白凤丸",
+          "A2738"
+        ],
+        [
+          "党参",
+          "A0001"
+        ],
+        [
+          "六味地黄丸",
+          "A1503"
+        ],
+        [
+          "右归丸",
+          "A1181"
+        ],
+        [
+          "复方僵蚕胶囊",
+          "A1024"
+        ],
+        [
+          "布洛芬",
+          "A1835"
+        ],
+        [
+          "布洛芬",
+          "A1855"
+        ],
+        [
+          "硝苯地平",
+          "A1734"
+        ],
+        [
+          "苯磺酸氨氯地平",
+          "A1786"
+        ],
+        [
+          "阿司匹林",
+          "A0871"
+        ],
+        [
+          "阿司匹林",
+          "A2713"
+        ],
+        [
+          "阿莫西林",
+          "A0673"
+        ],
+        [
+          "黄芪颗粒",
+          "A1707"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 534,
+        "total_tokens": 566,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "query": "MATCH (d:Disease {name:'糖尿病'})-[r:ASKS_ABOUT]->(n:Drug) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "六味地黄丸",
+          "A1774"
+        ],
+        [
+          "六味地黄胶囊",
+          "A0851"
+        ],
+        [
+          "消渴丸",
+          "A1968"
+        ],
+        [
+          "胰岛素",
+          "A0826"
+        ],
+        [
+          "胰岛素",
+          "A0921"
+        ],
+        [
+          "胰岛素",
+          "A1474"
+        ],
+        [
+          "胰岛素",
+          "A1568"
+        ],
+        [
+          "胰岛素",
+          "A1847"
+        ],
+        [
+          "胰岛素",
+          "A2647"
+        ],
+        [
+          "胰岛素",
+          "A6888"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 533,
+        "total_tokens": 565,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "query": "MATCH (d:Disease {name:'癫痫'})-[r:ASKS_ABOUT]->(n:Drug) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "丙戊酸钠",
+          "A0343"
+        ],
+        [
+          "丙戊酸钠",
+          "A0422"
+        ],
+        [
+          "卡马西平",
+          "A0288"
+        ],
+        [
+          "卡马西平",
+          "A6236"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 537,
+        "total_tokens": 569,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "query": "MATCH (d:Disease {name:'乙肝'})-[r:ASKS_ABOUT]->(n:Drug) RETURN DISTINCT n.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "复方灵芝颗粒",
+          "A4264"
+        ],
+        [
+          "护肝片",
+          "A4022"
+        ],
+        [
+          "肾宝片",
+          "A4158"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 536,
+        "total_tokens": 568,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "query": "MATCH (s:Symptom {name:'头晕'})<-[:MENTIONS_SYMPTOM]-(d:Disease) RETURN DISTINCT d.name,r.qa_id",
+      "rows": [],
+      "status": "rejected",
+      "error": "查询结构、结果列或数据库执行未通过检查",
+      "error_type": "ValueError",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 541,
+        "total_tokens": 574,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "R02",
+      "query": "MATCH (s:Symptom {name:'咳嗽'})<-[r:MENTIONS_SYMPTOM]-(d:Disease) RETURN DISTINCT d.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "乙肝",
+          "A3020"
+        ],
+        [
+          "哮喘",
+          "A7219"
+        ],
+        [
+          "感冒",
+          "A0062"
+        ],
+        [
+          "感冒",
+          "A0582"
+        ],
+        [
+          "感冒",
+          "A0585"
+        ],
+        [
+          "感冒",
+          "A0586"
+        ],
+        [
+          "感冒",
+          "A0589"
+        ],
+        [
+          "感冒",
+          "A0683"
+        ],
+        [
+          "感冒",
+          "A1350"
+        ],
+        [
+          "感冒",
+          "A1367"
+        ],
+        [
+          "感冒",
+          "A1389"
+        ],
+        [
+          "感冒",
+          "A1397"
+        ],
+        [
+          "感冒",
+          "A1904"
+        ],
+        [
+          "支气管炎",
+          "A0599"
+        ],
+        [
+          "甲状腺结节",
+          "A6388"
+        ],
+        [
+          "风寒感冒",
+          "A0590"
+        ],
+        [
+          "高血压",
+          "A2507"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 541,
+        "total_tokens": 576,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "query": "MATCH (s:Symptom {name:'腹水'})<-[r:MENTIONS_SYMPTOM]-(d:Disease) WHERE r.name='记录' RETURN DISTINCT d.name,r.qa_id LIMIT 100",
+      "rows": [],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 42,
+        "prompt_tokens": 543,
+        "total_tokens": 585,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "query": "MATCH (s:Symptom {name:'头痛'})<-[r:MENTIONS_SYMPTOM]-(d:Disease) WHERE r.qa_id IS NOT NULL RETURN DISTINCT d.name,r.qa_id",
+      "rows": [],
+      "status": "rejected",
+      "error": "查询结构、结果列或数据库执行未通过检查",
+      "error_type": "ValueError",
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 539,
+        "total_tokens": 582,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "R05",
+      "query": "MATCH (s:Symptom {name:'胃胀'})-[:MENTIONS_SYMPTOM]->(d:Disease) RETURN DISTINCT d.name,r.qa_id",
+      "rows": [],
+      "status": "rejected",
+      "error": "查询结构、结果列或数据库执行未通过检查",
+      "error_type": "ValueError",
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 542,
+        "total_tokens": 576,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "R06",
+      "query": "MATCH (s:Symptom {name:'呕吐'})-[:MENTIONS_SYMPTOM]->(d:Disease) WHERE s.name = '呕吐' RETURN DISTINCT d.name,d.qa_id LIMIT 100",
+      "rows": [],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 542,
+        "total_tokens": 582,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "R07",
+      "query": "MATCH (s:Symptom {name:'便秘'})<-[r:MENTIONS_SYMPTOM]-(d:Disease) RETURN DISTINCT d.name,r.qa_id LIMIT 100",
+      "rows": [
+        [
+          "糖尿病",
+          "A1758"
+        ],
+        [
+          "糖尿病",
+          "A6888"
+        ],
+        [
+          "肝炎",
+          "A3578"
+        ],
+        [
+          "胃炎",
+          "A7265"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 540,
+        "total_tokens": 575,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "R08",
+      "query": "MATCH (s:Symptom {name:'发热'})-[:MENTIONS_SYMPTOM]->(d:Disease) RETURN DISTINCT d.name,r.qa_id",
+      "rows": [],
+      "status": "rejected",
+      "error": "查询结构、结果列或数据库执行未通过检查",
+      "error_type": "ValueError",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 542,
+        "total_tokens": 575,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "C01",
+      "query": "MATCH (d:Disease {name:'高血压'})-[r:MENTIONS_SYMPTOM]->(n:Symptom) \nRETURN DISTINCT n.name,r.qa_id \nGROUP BY n.name \nORDER BY count(n.name) DESC \nLIMIT 1",
+      "rows": [],
+      "status": "rejected",
+      "error": "查询结构、结果列或数据库执行未通过检查",
+      "error_type": "ValueError",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 537,
+        "total_tokens": 589,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "C02",
+      "query": "MATCH (d:Disease {name:'感冒'})-[r:MENTIONS_SYMPTOM]->(n:Symptom) RETURN count(DISTINCT n.name) LIMIT 100",
+      "rows": [
+        [
+          5
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 536,
+        "total_tokens": 570,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "C03",
+      "query": "MATCH (d:Disease {name:'乙肝'})-[r:MENTIONS_EXAM]->(n:Examination) RETURN count(DISTINCT n.name) LIMIT 100",
+      "rows": [
+        [
+          7
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 537,
+        "total_tokens": 570,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "C04",
+      "query": "MATCH (d:Disease {name:'糖尿病'})-[r:MENTIONS_EXAM]->(n:Examination) RETURN count(DISTINCT n.name) LIMIT 100",
+      "rows": [
+        [
+          3
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 533,
+        "total_tokens": 566,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "C05",
+      "query": "MATCH (d:Disease {name:'癫痫'})-[r:ASKS_ABOUT]->(n:Drug) RETURN count(DISTINCT n.name) LIMIT 100",
+      "rows": [
+        [
+          2
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 533,
+        "total_tokens": 565,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "C06",
+      "query": "MATCH (d:Disease {name:'高血压'})-[r:ASKS_ABOUT]->(n:Drug) RETURN count(DISTINCT n.name) LIMIT 100",
+      "rows": [
+        [
+          14
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 535,
+        "total_tokens": 567,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "C07",
+      "query": "MATCH (s:Symptom {name:'头晕'})<-[r:MENTIONS_SYMPTOM]-(d:Disease) RETURN count(DISTINCT d.name) LIMIT 100",
+      "rows": [
+        [
+          5
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 540,
+        "total_tokens": 575,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "C08",
+      "query": "MATCH (s:Symptom {name:'咳嗽'})<-[:MENTIONS_SYMPTOM]-(d:Disease) RETURN DISTINCT d.name,r.qa_id",
+      "rows": [],
+      "status": "rejected",
+      "error": "查询结构、结果列或数据库执行未通过检查",
+      "error_type": "ValueError",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 541,
+        "total_tokens": 574,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "M01",
+      "query": "MATCH (s:Symptom {name:'头晕'})<-[h:MENTIONS_SYMPTOM]-(d:Disease)-[r:MENTIONS_EXAM]->(n:Examination) RETURN DISTINCT n.name,r.qa_id,h.qa_id LIMIT 100",
+      "rows": [
+        [
+          "乙肝五项",
+          "A5194",
+          "A4524"
+        ],
+        [
+          "乙肝核心抗体",
+          "A4624",
+          "A4524"
+        ],
+        [
+          "基因检测",
+          "A0323",
+          "A6419"
+        ],
+        [
+          "心电图",
+          "A1549",
+          "A0015"
+        ],
+        [
+          "心电图",
+          "A1549",
+          "A0649"
+        ],
+        [
+          "心电图",
+          "A1549",
+          "A0658"
+        ],
+        [
+          "心电图",
+          "A1549",
+          "A1645"
+        ],
+        [
+          "心电图",
+          "A1549",
+          "A1956"
+        ],
+        [
+          "心电图",
+          "A1549",
+          "A1991"
+        ],
+        [
+          "核心抗体",
+          "A4496",
+          "A4524"
+        ],
+        [
+          "病毒DNA",
+          "A4217",
+          "A4524"
+        ],
+        [
+          "病毒载量",
+          "A2209",
+          "A4524"
+        ],
+        [
+          "病毒载量",
+          "A3098",
+          "A4524"
+        ],
+        [
+          "病毒载量",
+          "A3149",
+          "A4524"
+        ],
+        [
+          "肝功能",
+          "A3668",
+          "A4524"
+        ],
+        [
+          "肝功能",
+          "A3768",
+          "A4524"
+        ],
+        [
+          "肝功能",
+          "A4029",
+          "A4524"
+        ],
+        [
+          "肝功能",
+          "A4091",
+          "A4524"
+        ],
+        [
+          "肝功能",
+          "A5253",
+          "A4524"
+        ],
+        [
+          "胃镜",
+          "A7237",
+          "A7323"
+        ],
+        [
+          "胃镜",
+          "A7304",
+          "A7323"
+        ],
+        [
+          "胃镜",
+          "A7529",
+          "A7323"
+        ],
+        [
+          "胃镜",
+          "A7618",
+          "A7323"
+        ],
+        [
+          "脑电图",
+          "A0322",
+          "A6419"
+        ],
+        [
+          "血压测定",
+          "A1212",
+          "A0015"
+        ],
+        [
+          "血压测定",
+          "A1212",
+          "A0649"
+        ],
+        [
+          "血压测定",
+          "A1212",
+          "A0658"
+        ],
+        [
+          "血压测定",
+          "A1212",
+          "A1645"
+        ],
+        [
+          "血压测定",
+          "A1212",
+          "A1956"
+        ],
+        [
+          "血压测定",
+          "A1212",
+          "A1991"
+        ],
+        [
+          "转氨酶",
+          "A2879",
+          "A4524"
+        ],
+        [
+          "转氨酶",
+          "A3241",
+          "A4524"
+        ],
+        [
+          "转氨酶",
+          "A4582",
+          "A4524"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 555,
+        "total_tokens": 608,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "M02",
+      "query": "MATCH (s:Symptom {name:'脸红'})-[:MENTIONS_SYMPTOM]->(d:Disease) RETURN DISTINCT d.name,r.qa_id",
+      "rows": [],
+      "status": "rejected",
+      "error": "查询结构、结果列或数据库执行未通过检查",
+      "error_type": "ValueError",
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 548,
+        "total_tokens": 582,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "M03",
+      "query": "MATCH (s:Symptom {name:'便秘'})-[:MENTIONS_SYMPTOM]->(d:Disease)-[:MENTIONS_EXAM]->(n:Examination) RETURN DISTINCT n.name,r.qa_id,h.qa_id",
+      "rows": [],
+      "status": "rejected",
+      "error": "查询结构、结果列或数据库执行未通过检查",
+      "error_type": "ValueError",
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 553,
+        "total_tokens": 602,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "M04",
+      "query": "MATCH (s:Symptom {name:'腹痛'})-[:MENTIONS_SYMPTOM]->(d:Disease) RETURN DISTINCT d.name,d.qa_id LIMIT 100",
+      "rows": [],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 549,
+        "total_tokens": 583,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "M05",
+      "query": "MATCH (s:Symptom {name:'胸闷'})<-[r:MENTIONS_SYMPTOM]-(d:Disease)-[h:MENTIONS_EXAM]->(n:Examination) RETURN DISTINCT n.name,r.qa_id,h.qa_id LIMIT 100",
+      "rows": [
+        [
+          "心电图",
+          "A0965",
+          "A1549"
+        ],
+        [
+          "血压测定",
+          "A0965",
+          "A1212"
+        ]
+      ],
+      "status": "executed",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 556,
+        "total_tokens": 610,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "M06",
+      "query": "MATCH (s:Symptom {name:'抽搐'})-[:MENTIONS_SYMPTOM]->(d:Disease)-[:MENTIONS_EXAM]->(n:Examination) RETURN DISTINCT n.name,r.qa_id",
+      "rows": [],
+      "status": "rejected",
+      "error": "查询结构、结果列或数据库执行未通过检查",
+      "error_type": "ValueError",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 557,
+        "total_tokens": 603,
+        "prompt_tokens_details": {
+          "cached_tokens": 485
+        }
+      }
+    },
+    {
+      "id": "U01",
+      "query": "NO_EVIDENCE",
+      "rows": [],
+      "status": "abstain"
+    },
+    {
+      "id": "U02",
+      "query": "NO_EVIDENCE",
+      "rows": [],
+      "status": "abstain"
+    },
+    {
+      "id": "U03",
+      "query": "NO_EVIDENCE",
+      "rows": [],
+      "status": "abstain"
+    },
+    {
+      "id": "U04",
+      "query": "NO_EVIDENCE",
+      "rows": [],
+      "status": "abstain"
+    },
+    {
+      "id": "U05",
+      "query": "NO_EVIDENCE",
+      "rows": [],
+      "status": "abstain"
+    },
+    {
+      "id": "U06",
+      "query": "NO_EVIDENCE",
+      "rows": [],
+      "status": "abstain"
+    }
+  ]
+}

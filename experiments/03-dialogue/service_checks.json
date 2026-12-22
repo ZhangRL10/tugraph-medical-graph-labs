@@ -3,9 +3,16 @@
     "quality",
     "benchmark",
     "paraphrases",
+    "paired_comparison",
     "auto_graph",
     "sources",
     "model",
+    "adaptive_rule",
+    "adaptive_model",
+    "adaptive_history",
+    "semantic",
+    "scope_dose",
+    "scope_cause",
     "guided",
     "dataset_constraints",
     "aggregate",
@@ -18,5 +25,5 @@
     "reference_tugraph",
     "reference_neo4j"
   ],
-  "count": 17
+  "count": 24
 }

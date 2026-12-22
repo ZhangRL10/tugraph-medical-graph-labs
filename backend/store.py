@@ -215,7 +215,7 @@ def record(user, lab, backend, mode, question, operation):
             logging.exception("Lab operation failed, record %s", key)
             message = "执行失败，请检查数据库、数据集和本地模型服务"
         result = {"detail": message}
-    if mode in ("planned", "schema", "guided", "plain", "GraphRAG") and (
+    if mode in ("planned", "schema", "guided", "plain", "semantic", "adaptive", "GraphRAG") and (
         result.get("dataset") != "auto" or result.get("usage")
     ):
         result["model"] = "Qwen2.5-1.5B-Instruct · Q4_K_M"

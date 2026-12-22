@@ -10,11 +10,15 @@ export const referenceMethods = [
   ['keyword', '关键词基线'],
 ] as const
 
-export const autoMethods = [
+export const benchmarkMethods = [
   referenceMethods[0],
   ['guided', '示例引导生成'],
   ...referenceMethods.slice(1),
 ] as const
+
+export const semanticMethod = ['semantic', '语义选路'] as const
+export const adaptiveMethod = ['adaptive', '按需调用模型'] as const
+export const autoMethods = [...benchmarkMethods, semanticMethod, adaptiveMethod] as const
 
 export const dialogueMethodName = (mode: string) =>
   autoMethods.find(([key]) => key === mode)?.[1]
@@ -28,6 +32,13 @@ export const qualityMetrics = [
   ['V', '标题覆盖率'],
 ] as const
 
+type QuestionCounts = { original: number; challenge: number }
+
+interface Generalization extends QuestionCounts {
+  methods: Record<'cues_only' | 'planned' | 'semantic', QuestionCounts> & { adaptive?: QuestionCounts }
+  calls?: { adaptive?: QuestionCounts }
+}
+
 export interface DialogueOverview {
   samples: string[]
   graph: { nodes: number; edges: number; records: number; departments: number }
@@ -36,6 +47,7 @@ export interface DialogueOverview {
     'cues_only' | 'planned' | 'guided',
     { original_48: number; paired_21: number; paraphrased_21: number }
   >
+  generalization?: Generalization
   evaluation: {
     total: number
     corrected?: number

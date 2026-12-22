@@ -18,6 +18,19 @@ const intents: Record<string, string> = {
 }
 const generation = computed(() => {
   const row = x.value
+  const adaptive = props.mode === 'adaptive'
+  if (adaptive) {
+    if (row.route === 'rule') return '规则已匹配，未调用模型'
+    const calledModel = row.route ? row.route === 'model' : Object.keys(row.usage || {}).length > 0
+    if (!calledModel) return ''
+  }
+  if (props.mode === 'semantic' || adaptive) {
+    if (!row.decision) return adaptive ? '规则未确定路径，已调用模型' : ''
+    const choice = (adaptive ? '规则未确定路径，' : '') + '模型选择「' + row.decision + '」'
+    return row.query && row.query !== 'NO_EVIDENCE'
+      ? choice + ' → 程序按图结构生成只读查询'
+      : choice
+  }
   if (row.model_intent) {
     const chosen = intents[row.model_intent] || row.model_intent
     const final = intents[row.intent] || row.intent

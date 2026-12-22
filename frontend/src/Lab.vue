@@ -158,6 +158,12 @@ async function submit() {
         <button type="button" v-for="s in examples" :key="s" :disabled="loading"
           :class="{ chosen: lab === 3 && q === s }" @click="q = s">{{ s }}</button>
       </div>
+      <p v-if="automatic && mode === 'semantic'">
+        模型选择查询路径，并决定列出结果或统计数量。程序按图结构生成只读查询，不用关键词修正模型的选择。
+      </p>
+      <p v-if="automatic && mode === 'adaptive'">
+        先用规则匹配查询路径。只有问题在支持范围内且规则无法确定路径时，才调用模型进行语义选路。
+      </p>
       <p v-if="automatic" class="notice">自动图使用 TuGraph。标题中的共现关系不能用于诊断或用药决策。</p>
       <p v-if="lab === 2">
         {{

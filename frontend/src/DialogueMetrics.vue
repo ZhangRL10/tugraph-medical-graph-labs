@@ -1,19 +1,29 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { CheckCheck, ScanSearch } from 'lucide-vue-next'
-import { autoMethods, qualityMetrics, type DialogueOverview } from './dialogue'
+import {
+  adaptiveMethod, benchmarkMethods, qualityMetrics, semanticMethod, type DialogueOverview,
+} from './dialogue'
 
 const props = defineProps<{ overview: DialogueOverview }>()
 const scores = computed(() => props.overview.quality)
 const tests = computed(() => props.overview.evaluation)
 const comparison = computed(() => props.overview.robustness)
-const comparisonMethods = [
+const generalization = computed(() => props.overview.generalization)
+const controls = [
   ['cues_only', '仅规则与模板'],
-  ['planned', '意图与模板'],
-  ['guided', '示例引导生成'],
+  benchmarkMethods[0],
 ] as const
+const comparisonMethods = [...controls, benchmarkMethods[1]] as const
+const generalizationMethods = [...controls, semanticMethod, adaptiveMethod] as const
+const generalizationRows = computed(() =>
+  generalizationMethods.flatMap(([mode, label]) => {
+    const counts = generalization.value?.methods[mode]
+    return counts ? [{ mode, label, counts }] : []
+  }),
+)
 const scoredMethods = computed(() =>
-  autoMethods.flatMap(([mode, label]) => {
+  benchmarkMethods.flatMap(([mode, label]) => {
     const correct = tests.value.correct[mode]
     return correct == null ? [] : [{ mode, label, correct }]
   }),
@@ -95,6 +105,34 @@ const percent = (value: number) => Number((value * 100).toFixed(2)) + '%'
             <td>{{ comparison[mode].original_48 }} / 48</td>
             <td>{{ comparison[mode].paired_21 }} / 21</td>
             <td>{{ comparison[mode].paraphrased_21 }} / 21</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div v-if="generalization" class="robustness" id="dialogue-generalization">
+      <div>
+        <h3>语义选路 · 同题改写挑战</h3>
+        <p>
+          两列分别统计原题和挑战题的正确题数。挑战题只改变问法，保留原题题意，不计作新增的独立任务。
+        </p>
+        <p v-if="generalization.calls?.adaptive">
+          按需模式在原题中调用模型 <strong>{{ generalization.calls.adaptive.original }}</strong> 次，
+          在挑战题中调用 <strong>{{ generalization.calls.adaptive.challenge }}</strong> 次。
+        </p>
+      </div>
+      <table aria-label="各方法在原题与挑战题上的正确题数">
+        <thead>
+          <tr>
+            <th scope="col">方法</th>
+            <th scope="col">原题</th>
+            <th scope="col">挑战题</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="{ mode, label, counts } in generalizationRows" :key="mode" :data-generalization="mode">
+            <th scope="row">{{ label }}</th>
+            <td>{{ counts.original }} / {{ generalization.original }}</td>
+            <td>{{ counts.challenge }} / {{ generalization.challenge }}</td>
           </tr>
         </tbody>
       </table>
@@ -228,7 +266,8 @@ h3 svg {
 .robustness tbody tr {
   cursor: default;
 }
-.robustness tbody tr[data-control='cues_only'] {
+.robustness tbody tr[data-control='cues_only'],
+.robustness tbody tr[data-generalization='semantic'] {
   color: #2851cf;
   background: #f1f5ff;
 }

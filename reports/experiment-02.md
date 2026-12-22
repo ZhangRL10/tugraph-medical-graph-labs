@@ -117,5 +117,3 @@ $env:OPENBLAS_NUM_THREADS = '1'
 ```
 
 按提示输入本机 TuGraph 密码。程序依次补齐试验子图、核对源记录、运行两种算法、复查近邻证据。完整参数、查询和排名保存在 [results.json](../experiments/02-graph-analysis/results.json)，节点 ID 与向量保存在本地 `data/processed/sider_lab02_pilot/embeddings.npz`。在同一台机器和上述环境中完整复跑后，两次向量文件的 SHA-256 一致。[实验入口](../experiments/02-graph-analysis/run.py)
-
-**课程选题记录**　SIDER 4.1 已在学习通留言登记。撰写本报告时，尚待教师确认。
